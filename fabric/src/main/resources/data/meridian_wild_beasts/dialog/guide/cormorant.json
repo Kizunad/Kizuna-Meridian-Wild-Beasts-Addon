@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "entity.meridian_wild_beasts.cormorant"
+  },
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:cormorant_spawn_egg",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/cormorant"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "entity.meridian_wild_beasts.cormorant",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "guide.meridian_wild_beasts.cormorant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.cormorant.moves"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.cormorant.ranks"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:cormorant_feather",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/cormorant_feather"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_wild_beasts.cormorant_feather",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_wild_beasts.cormorant_feather.description"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "meridian_wild_beasts:eagle_feather",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "meridian_wild_beasts:eagle_talon",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "meridian_wild_beasts:entities/eagle/mortal"
+}

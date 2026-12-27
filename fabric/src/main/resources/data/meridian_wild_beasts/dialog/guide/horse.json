@@ -1,0 +1,86 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "entity.meridian_wild_beasts.horse"
+  },
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:horse_spawn_egg",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/horse"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "entity.meridian_wild_beasts.horse",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "guide.meridian_wild_beasts.horse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.horse.moves"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.horse.ranks"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:horse_hide",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/horse_hide"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_wild_beasts.horse_hide",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_wild_beasts.horse_hide.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:horse_mane",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/horse_mane"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_wild_beasts.horse_mane",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_wild_beasts.horse_mane.description"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

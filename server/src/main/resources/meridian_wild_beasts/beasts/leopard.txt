@@ -1,0 +1,40 @@
+models leopard leopard_qi leopard_true
+shape 0.903 0.94 0.97 0.88 1.1 1.2 0 0.7188 0.4219
+temper 1 24 0.33 5
+years 2 6 6 15 15 40
+herd 1 1 2
+hp 18.4 14.7 26.9 22 14.7 4.9 0.25
+jaw 786 635 7500
+neck 917 776 10500
+chest 655 565 12000
+loin 655 565 12000
+tail 52.4 28.2 900
+foreleg 655 635 15000
+hindleg 852 847 16500
+gait walk 0.5305
+gait stalk 0.333
+gait trot 1.2416
+gait run 2.4832
+move swipe 0 2.1 front
+move pounce 2.4 6 front
+box head/head 0.0019 0.8306 0.8779 0.2137 0.1634 0.2313
+box head/jaw 0 0.6641 0.9258 0.0975 0.0428 0.117
+box neck/neck 0 0.7305 0.4922 0.1562 0.1523 0.1172
+box neck/neck_b 0 0.8008 0.6094 0.1416 0.1377 0.0947
+box chest 0 0.6666 0.2236 0.2372 0.2309 0.3192
+box rump 0 0.6484 -0.3716 0.1953 0.1797 0.3325
+box front_left_leg/l_fore_upper 0.1543 0.4191 0.2969 0.0974 0.1278 0.115
+box front_left_leg/l_fore_lower 0.1504 0.2031 0.2969 0.0722 0.125 0.0703
+box front_left_leg/l_fore_foot 0.152 0.0591 0.35 0.0833 0.0591 0.1322
+box front_right_leg/r_fore_upper -0.1543 0.4191 0.2969 0.0974 0.1278 0.115
+box front_right_leg/r_fore_lower -0.1504 0.2031 0.2969 0.0722 0.125 0.0703
+box front_right_leg/r_fore_foot -0.152 0.0591 0.35 0.0833 0.0591 0.1322
+box hind_left_leg/l_hind_upper 0.1504 0.4166 -0.451 0.0897 0.1616 0.1872
+box hind_left_leg/l_hind_lower 0.1465 0.2266 -0.6055 0.0643 0.1522 0.0702
+box hind_left_leg/l_hind_foot 0.1523 0.057 -0.5356 0.0828 0.057 0.1253
+box hind_right_leg/r_hind_upper -0.1504 0.4166 -0.451 0.0897 0.1616 0.1872
+box hind_right_leg/r_hind_lower -0.1465 0.2266 -0.6055 0.0643 0.1522 0.0702
+box hind_right_leg/r_hind_foot -0.1523 0.057 -0.5356 0.0828 0.057 0.1253
+box tail/tail_a 0 0.6484 -0.8203 0.0672 0.1849 0.2091
+box tail/tail_b 0 0.4297 -1.1328 0.0642 0.1694 0.2192
+box tail/tail_c 0 0.3672 -1.4688 0.0625 0.1044 0.2047

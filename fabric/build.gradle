@@ -1,0 +1,96 @@
+plugins { id 'net.fabricmc.fabric-loom' }
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    flatDir { dirs kizunaWorkspace.artifact('pathfinding', 'core', false).parentFile }
+}
+dependencies {
+    minecraft libs.minecraft
+    implementation libs.fabric.loader
+    implementation libs.fabric.api
+    implementation libs.tomlj
+    implementation libs.protobuf.java
+    implementation('dev.kizuna.meridian.human:server') { transitive = false }
+    implementation('dev.kizuna.meridian.humanoid:fabric') { transitive = false }
+    implementation('dev.kizuna.meridian.humanoid:server') { transitive = false }
+    implementation('dev.kizuna.meridian.vanilla:fabric') { transitive = false }
+    implementation('dev.kizuna.meridian.healing:fabric') { transitive = false }
+    implementation('dev.kizuna.meridian.healing:server') { transitive = false }
+    implementation 'dev.kizuna.meridian.technique:fabric'
+    implementation 'dev.kizuna.meridian.technique:server'
+    implementation 'dev.kizuna:kizuna-players-animation'
+    compileOnly('dev.kizuna.meridian:fabric') { transitive = false }
+    implementation project(':server')
+    include project(':server')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    def preserveJsonEscapes = true
+    inputs.property 'preserveJsonEscapes', preserveJsonEscapes
+    filesMatching('fabric.mod.json') {
+        expand([version: project.version]) { escapeBackslash = preserveJsonEscapes }
+    }
+}
+
+apply from: new File(kizunaWorkspace.directory('framework'), 'scripts/full-assembly.gradle')
+
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+    clienttest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+dependencies {
+    gametestImplementation testFixtures('dev.kizuna.meridian.technique:fabric')
+    gametestCompileOnly('dev.kizuna.meridian.technique:fabric') { transitive = false }
+    gametestCompileOnly('dev.kizuna.meridian.human:shared') { transitive = false }
+    gametestCompileOnly 'dev.kizuna.meridian.technique:server'
+    gametestCompileOnly('dev.kizuna.meridian.vanilla:server') { transitive = false }
+    gametestRuntimeOnly project(':server')
+}
+
+loom {
+    mods {
+        meridian_wild_beasts { sourceSet sourceSets.main }
+        meridian_wild_beasts_test { sourceSet sourceSets.gametest }
+        meridian_wild_beasts_clienttest { sourceSet sourceSets.clienttest }
+    }
+    runs {
+        gametest {
+            server()
+            name '野兽 GameTest'
+            source sourceSets.gametest
+            runDir 'build/gametest'
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dmeridian.repro.mode=${providers.gradleProperty('reproMode').getOrElse('full')}"
+            if (providers.gradleProperty('gametestFilter').isPresent()) {
+                vmArg "-Dfabric-api.gametest.filter=${providers.gradleProperty('gametestFilter').get()}"
+            }
+            vmArg '-Dfabric-api.gametest.report-file=build/gametest-results.xml'
+        }
+        clientGametest {
+            client()
+            name '野兽客户端截图'
+            source sourceSets.clienttest
+            runDir 'build/clienttest'
+            vmArg '-Dfabric.client.gametest'
+            vmArg '-Dfabric.client.gametest.modid=meridian_wild_beasts_clienttest'
+            programArgs '--width', '1280', '--height', '720'
+        }
+    }
+}
+
+tasks.named('runClientGametest') {
+    doFirst {
+        // 跳过首启无障碍引导，界面用中文。
+        def directory = file('build/clienttest')
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'onboardAccessibility:false\nguiScale:2\nlang:zh_cn\n'
+    }
+}

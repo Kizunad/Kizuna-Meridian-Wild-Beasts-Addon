@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "entity.meridian_wild_beasts.golden_pheasant"
+  },
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:golden_pheasant_spawn_egg",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/golden_pheasant"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "entity.meridian_wild_beasts.golden_pheasant",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "guide.meridian_wild_beasts.golden_pheasant"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.golden_pheasant.moves"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.golden_pheasant.ranks"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:pheasant_tail",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/pheasant_tail"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_wild_beasts.pheasant_tail",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_wild_beasts.pheasant_tail.description"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

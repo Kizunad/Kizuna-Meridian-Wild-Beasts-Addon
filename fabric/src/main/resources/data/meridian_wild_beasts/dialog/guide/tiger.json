@@ -1,0 +1,86 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "entity.meridian_wild_beasts.tiger"
+  },
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:tiger_spawn_egg",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/tiger"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "entity.meridian_wild_beasts.tiger",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "guide.meridian_wild_beasts.tiger"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.tiger.moves"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.tiger.ranks"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:tiger_pelt",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/tiger_pelt"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_wild_beasts.tiger_pelt",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_wild_beasts.tiger_pelt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:tiger_bone",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/tiger_bone"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_wild_beasts.tiger_bone",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_wild_beasts.tiger_bone.description"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

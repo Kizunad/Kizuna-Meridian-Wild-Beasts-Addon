@@ -1,0 +1,181 @@
+{
+  "note": "通炁、异兽两档的毛比凡兽厚，动起来几处毛压毛、倒地时毛陷进地里零点几像素；再收毛会和皮贴成一层、画面会闪。每条只认这一副外形、这一段、这一对骨头，数字是最深多少像素。overlap 是两块骨头相压，ground 是陷进地里，balance 是重心出支撑面。",
+  "exceptions": {
+    "mountain_wolf_qi": {
+      "mountain_wolf_walk": {
+        "overlap tail_b×l_hind_upper": 0.54,
+        "overlap tail_b×r_hind_upper": 0.54
+      },
+      "mountain_wolf_run": {
+        "overlap r_fore_foot×r_hind_foot": 0.57
+      },
+      "mountain_wolf_stalk": {
+        "overlap neck×l_fore_lower": 0.55,
+        "overlap neck×r_fore_lower": 0.55
+      },
+      "mountain_wolf_rend": {
+        "overlap chest×head": 0.56
+      },
+      "mountain_wolf_hurt_l": {
+        "overlap chest×head": 0.58
+      },
+      "mountain_wolf_hurt_r": {
+        "overlap chest×head": 0.6
+      },
+      "mountain_wolf_death": {
+        "overlap tail_b×r_hind_upper": 0.61,
+        "ground l_fore_foot": 0.55
+      }
+    },
+    "mountain_wolf_true": {
+      "mountain_wolf_walk": {
+        "overlap tail_b×l_hind_upper": 0.54,
+        "overlap tail_b×r_hind_upper": 0.54
+      },
+      "mountain_wolf_run": {
+        "overlap r_fore_foot×r_hind_foot": 0.57
+      },
+      "mountain_wolf_stalk": {
+        "overlap neck×l_fore_lower": 0.55,
+        "overlap neck×r_fore_lower": 0.55
+      },
+      "mountain_wolf_rend": {
+        "overlap chest×head": 0.56
+      },
+      "mountain_wolf_hurt_l": {
+        "overlap chest×head": 0.58
+      },
+      "mountain_wolf_hurt_r": {
+        "overlap chest×head": 0.6
+      },
+      "mountain_wolf_death": {
+        "overlap tail_b×r_hind_upper": 0.61,
+        "ground tail_b": 0.74
+      }
+    },
+    "leopard_qi": {
+      "leopard_idle": {
+        "overlap neck×head": 0.58
+      },
+      "leopard_sniff": {
+        "overlap neck×head": 0.68
+      },
+      "leopard_pounce": {
+        "overlap neck×head": 0.75
+      },
+      "leopard_swipe": {
+        "overlap neck×head": 0.61
+      },
+      "leopard_land": {
+        "overlap neck×head": 0.63
+      },
+      "leopard_hurt_l": {
+        "overlap neck×head": 0.64
+      },
+      "leopard_hurt_r": {
+        "overlap neck×head": 0.63
+      },
+      "leopard_death": {
+        "ground chest": 0.54,
+        "overlap neck×head": 0.69
+      }
+    },
+    "leopard_true": {
+      "leopard_idle": {
+        "overlap neck×head": 0.62
+      },
+      "leopard_sniff": {
+        "overlap neck×head": 0.72
+      },
+      "leopard_pounce": {
+        "overlap neck×head": 0.79
+      },
+      "leopard_swipe": {
+        "overlap neck×head": 0.65
+      },
+      "leopard_land": {
+        "overlap neck×head": 0.67
+      },
+      "leopard_hurt_l": {
+        "overlap neck×head": 0.63
+      },
+      "leopard_hurt_r": {
+        "overlap neck×head": 0.63
+      },
+      "leopard_death": {
+        "ground chest": 0.54,
+        "overlap neck×head": 0.7
+      }
+    },
+    "tiger_qi": {
+      "tiger_stalk": {
+        "overlap neck×l_fore_lower": 0.78,
+        "overlap neck×r_fore_lower": 0.78
+      },
+      "tiger_death": {
+        "ground chest": 0.68
+      }
+    },
+    "tiger_true": {
+      "tiger_stalk": {
+        "overlap neck×l_fore_lower": 0.77,
+        "overlap neck×r_fore_lower": 0.77
+      },
+      "tiger_death": {
+        "ground chest": 0.69
+      }
+    },
+    "dhole_qi": {
+      "dhole_walk": {
+        "overlap neck×l_fore_upper": 1.02,
+        "overlap neck×r_fore_upper": 1.02
+      },
+      "dhole_stalk": {
+        "overlap neck×r_fore_lower": 0.67,
+        "overlap neck×l_fore_lower": 0.67
+      },
+      "dhole_land": {
+        "overlap neck×l_fore_upper": 1.11
+      },
+      "dhole_hurt_l": {
+        "overlap neck×l_fore_lower": 0.57
+      },
+      "dhole_death": {
+        "ground chest": 0.67
+      }
+    },
+    "dhole_true": {
+      "dhole_walk": {
+        "overlap neck×l_fore_upper": 1.03,
+        "overlap neck×r_fore_upper": 1.03
+      },
+      "dhole_stalk": {
+        "overlap neck×r_fore_lower": 0.66,
+        "overlap neck×l_fore_lower": 0.66
+      },
+      "dhole_land": {
+        "overlap neck×l_fore_upper": 1.1
+      },
+      "dhole_hurt_l": {
+        "overlap neck×l_fore_lower": 0.57
+      },
+      "dhole_death": {
+        "ground chest": 0.67
+      }
+    },
+    "bear_qi": {
+      "bear_slam": {
+        "balance 重心": 0.69
+      }
+    },
+    "bear_true": {
+      "bear_slam": {
+        "balance 重心": 0.7
+      },
+      "bear_roar": {
+        "overlap neck×l_ear": 0.76,
+        "overlap neck×r_ear": 0.58
+      }
+    }
+  }
+}

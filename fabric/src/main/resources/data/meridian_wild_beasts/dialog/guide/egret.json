@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "entity.meridian_wild_beasts.egret"
+  },
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:egret_spawn_egg",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/egret"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "entity.meridian_wild_beasts.egret",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "guide.meridian_wild_beasts.egret"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.egret.moves"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.meridian_wild_beasts.egret.ranks"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "meridian_wild_beasts:egret_plume",
+        "components": {
+          "minecraft:item_model": "meridian_wild_beasts:guide/egret_plume"
+        }
+      },
+      "description": {
+        "contents": {
+          "translate": "item.meridian_wild_beasts.egret_plume",
+          "extra": [
+            {
+              "text": "  "
+            },
+            {
+              "translate": "item.meridian_wild_beasts.egret_plume.description"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

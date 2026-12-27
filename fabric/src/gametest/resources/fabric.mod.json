@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "meridian_wild_beasts_test",
+  "version": "1.0.0",
+  "name": "野兽 GameTest",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.kizuna.meridian.wildbeasts.fabric.MountainWolfBodyGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.MountainWolfHitboxGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.MountainWolfHuntGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.MountainWolfPackGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.SoloBeastGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.BirdGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.SnakeGameTest"
+    ]
+  },
+  "depends": {
+    "meridian_wild_beasts": "*"
+  }
+}

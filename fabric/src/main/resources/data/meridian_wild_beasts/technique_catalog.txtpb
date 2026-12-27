@@ -1,0 +1,236 @@
+# 江湖野兽天生的招。山狼三式：扑咬、撕扯是凡兽就会的（不要求开脉），嚎要开了脊脉。
+# 时刻对着剪辑：扑咬 0.45 秒离地、0.75 秒合口；撕扯 0.40 秒咬住、1.00 秒甩到最猛；嚎 3.5 秒。
+# 数值都是占位。
+schema_version: 1
+namespace: "meridian_wild_beasts"
+binding_templates { id: "meridian_wild_beasts:mountain_wolf" version: 1 }
+
+definitions {
+  id: "meridian_wild_beasts:pounce"
+  version: 1
+  category: ATTACK
+  minimum_realm: WANDERING_QI
+  innate: true
+  slots {
+    id: "leg_muscles"
+    module: TISSUE
+    tags: "meridian_wild_beasts:leg_muscle"
+    minimum_count: 1
+    maximum_count: 4
+  }
+  slots {
+    id: "jaw_muscles"
+    module: TISSUE
+    tags: "meridian_wild_beasts:jaw_muscle"
+    minimum_count: 1
+    maximum_count: 1
+  }
+  cost {}
+  phases {
+    warmup_millis: 450
+    active_millis: 300
+    recovery_millis: 750
+    interruptible_by_damage: false
+  }
+  effects {
+    at_millis: 450
+    work {
+      slot_id: "leg_muscles"
+      force { value: 0 unit: NEWTON }
+      power { value: 300 unit: WATT }
+      duration { value: 0.3 unit: SECOND }
+    }
+  }
+  effects {
+    at_millis: 450
+    impulse {
+      direction: TOWARD_TARGET
+      speed { value: 10 unit: METERS_PER_SECOND }
+      maximum_distance { value: 3.5 unit: METER }
+    }
+  }
+  effects {
+    at_millis: 750
+    work {
+      slot_id: "jaw_muscles"
+      force { value: 0 unit: NEWTON }
+      power { value: 150 unit: WATT }
+      duration { value: 0.2 unit: SECOND }
+    }
+  }
+  effects {
+    at_millis: 750
+    limb_strike {
+      shape: SINGLE_TARGET
+      facing: STRIKE_FORWARD
+      distance { value: 2 unit: METER }
+      angle { value: 60 unit: DEGREE }
+      multiplier { value: 1.2 unit: RATIO }
+      maximum_targets: 1
+      cast_target_limit: 1
+      head: HEAD_BITE
+      damage_type_id: "meridian_wild_beasts:pounce"
+      knockback_kind: PUSH
+      knockback { value: 0.6 unit: RATIO }
+      knockback_when_blocked: false
+      last_strike: true
+      dedup_group: "pounce"
+    }
+  }
+  cooldown_millis: 4000
+}
+
+definitions {
+  id: "meridian_wild_beasts:rend"
+  version: 1
+  category: ATTACK
+  minimum_realm: WANDERING_QI
+  innate: true
+  slots {
+    id: "neck_muscles"
+    module: TISSUE
+    tags: "meridian_wild_beasts:neck_muscle"
+    minimum_count: 1
+    maximum_count: 1
+  }
+  slots {
+    id: "jaw_muscles"
+    module: TISSUE
+    tags: "meridian_wild_beasts:jaw_muscle"
+    minimum_count: 1
+    maximum_count: 1
+  }
+  cost {}
+  phases {
+    warmup_millis: 400
+    active_millis: 700
+    recovery_millis: 600
+    interruptible_by_damage: true
+  }
+  effects {
+    at_millis: 400
+    work {
+      slot_id: "jaw_muscles"
+      force { value: 0 unit: NEWTON }
+      power { value: 150 unit: WATT }
+      duration { value: 0.7 unit: SECOND }
+    }
+  }
+  effects {
+    at_millis: 400
+    limb_strike {
+      shape: SINGLE_TARGET
+      facing: STRIKE_FORWARD
+      distance { value: 1.6 unit: METER }
+      angle { value: 60 unit: DEGREE }
+      multiplier { value: 0.5 unit: RATIO }
+      maximum_targets: 1
+      cast_target_limit: 1
+      head: HEAD_BITE
+      damage_type_id: "meridian_wild_beasts:rend"
+      knockback_kind: NONE
+      knockback { value: 0 unit: RATIO }
+      knockback_when_blocked: false
+      last_strike: false
+      dedup_group: "bite"
+    }
+  }
+  effects {
+    at_millis: 1000
+    work {
+      slot_id: "neck_muscles"
+      force { value: 0 unit: NEWTON }
+      power { value: 250 unit: WATT }
+      duration { value: 0.1 unit: SECOND }
+    }
+  }
+  effects {
+    at_millis: 1000
+    limb_strike {
+      shape: SINGLE_TARGET
+      facing: STRIKE_FORWARD
+      distance { value: 2 unit: METER }
+      angle { value: 60 unit: DEGREE }
+      multiplier { value: 0.8 unit: RATIO }
+      maximum_targets: 1
+      cast_target_limit: 1
+      head: HEAD_BITE
+      damage_type_id: "meridian_wild_beasts:rend"
+      knockback_kind: NONE
+      knockback { value: 0 unit: RATIO }
+      knockback_when_blocked: false
+      last_strike: true
+      dedup_group: "tear"
+    }
+  }
+  cooldown_millis: 3000
+  movement_speed_multiplier: 0
+}
+
+definitions {
+  id: "meridian_wild_beasts:howl"
+  version: 1
+  category: BUFF
+  minimum_realm: WANDERING_QI
+  innate: true
+  innate_unlock { opened_meridian_tags: "meridian_wild_beasts:spine" }
+  slots {
+    id: "spine"
+    module: MERIDIAN
+    tags: "meridian_wild_beasts:spine"
+    minimum_count: 1
+    maximum_count: 1
+    require_opened: true
+  }
+  slots {
+    id: "neck_muscles"
+    module: TISSUE
+    tags: "meridian_wild_beasts:neck_muscle"
+    minimum_count: 1
+    maximum_count: 1
+  }
+  cost {
+    qi {
+      slot_id: "spine"
+      amount { value: 4 unit: QI }
+      phase: FREE
+      matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
+      distribution: EACH
+    }
+  }
+  phases {
+    warmup_millis: 1000
+    active_millis: 1500
+    recovery_millis: 1000
+    interruptible_by_damage: true
+  }
+  effects {
+    at_millis: 1000
+    work {
+      slot_id: "neck_muscles"
+      force { value: 0 unit: NEWTON }
+      power { value: 60 unit: WATT }
+      duration { value: 1.5 unit: SECOND }
+    }
+  }
+  cooldown_millis: 45000
+  movement_speed_multiplier: 0
+}
+
+books {
+  id: "meridian_wild_beasts:mountain_wolf_instinct"
+  display_name: "山狼天性"
+  head_rules {
+    require_grounded: true
+    base_damage { value: 4 unit: DAMAGE_POINT }
+  }
+}
+volumes {
+  id: "meridian_wild_beasts:mountain_wolf_hunt"
+  book_id: "meridian_wild_beasts:mountain_wolf_instinct"
+  display_name: "围猎"
+  scroll_item: false
+  techniques { id: "meridian_wild_beasts:pounce" version: 1 }
+  techniques { id: "meridian_wild_beasts:rend" version: 1 }
+  techniques { id: "meridian_wild_beasts:howl" version: 1 }
+}

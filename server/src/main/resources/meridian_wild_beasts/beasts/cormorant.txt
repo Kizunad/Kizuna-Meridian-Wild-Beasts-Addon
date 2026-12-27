@@ -1,0 +1,39 @@
+models cormorant cormorant_qi cormorant_true
+shape 1 0.38 0.75 1.03 1.1 1.2 0 0.575 0.1625
+temper 0 6 0.12 0
+years 1 6 6 15 15 40
+herd 1 4 2
+flight 7 9 7 15
+hp 6.75 11 3 6 0.2
+neck 110 52.1 438
+breast 157.4 75.8 1000
+wing 78.7 42.6 625
+leg 102 56.8 688
+gait walk 0.4551
+box head/head -0.0008 1.0108 0.3493 0.0712 0.0748 0.221
+box head/jaw 0 0.9625 0.4375 0.0248 0.0147 0.0897
+box head/neck 0 0.6625 0.2062 0.0607 0.1341 0.1099
+box head/neck_b 0 0.8187 0.2313 0.0469 0.097 0.0711
+box head/neck_c 0 0.9281 0.2188 0.0445 0.0641 0.0558
+box body/body 0 0.3999 0.0199 0.125 0.2784 0.2515
+box body/tail 0.0008 0.1319 -0.2932 0.0674 0.1191 0.1569
+box talons/l_leg_upper 0.0719 0.1985 -0.025 0.0561 0.064 0.078
+box talons/l_leg_lower 0.0719 0.0875 -0.0375 0.0256 0.0725 0.0288
+box talons/l_leg_foot 0.0709 0.021 0.045 0.0781 0.021 0.112
+box talons/r_leg_upper -0.0719 0.1985 -0.025 0.0561 0.064 0.078
+box talons/r_leg_lower -0.0719 0.0875 -0.0375 0.0256 0.0725 0.0288
+box talons/r_leg_foot -0.0709 0.021 0.045 0.0781 0.021 0.112
+box left_wing/l_wing_arm 0.2531 0.5625 0.0625 0.1374 0.0249 0.0968
+box left_wing/l_wing_ter 0.2476 0.5645 -0.1375 0.1289 0.0145 0.1515
+box left_wing/l_wing_fore 0.5156 0.5906 0.0688 0.1569 0.0225 0.0975
+box left_wing/l_wing_sec 0.5164 0.5917 -0.143 0.1436 0.0168 0.1593
+box left_wing/l_wing_hand 0.7063 0.5625 0.0656 0.067 0.0201 0.0889
+box left_wing/l_wing_prim_in 0.8014 0.5509 -0.0916 0.14 0.0119 0.1494
+box left_wing/l_wing_prim_out 0.8886 0.5625 0.0159 0.2107 0.0145 0.1402
+box right_wing/r_wing_arm -0.2531 0.5625 0.0625 0.1374 0.0249 0.0968
+box right_wing/r_wing_ter -0.2476 0.5645 -0.1375 0.1289 0.0145 0.1515
+box right_wing/r_wing_fore -0.5156 0.5906 0.0688 0.1569 0.0225 0.0975
+box right_wing/r_wing_sec -0.5164 0.5917 -0.143 0.1436 0.0168 0.1593
+box right_wing/r_wing_hand -0.7063 0.5625 0.0656 0.067 0.0201 0.0889
+box right_wing/r_wing_prim_in -0.8014 0.5509 -0.0916 0.14 0.0119 0.1494
+box right_wing/r_wing_prim_out -0.8886 0.5625 0.0159 0.2107 0.0145 0.1402

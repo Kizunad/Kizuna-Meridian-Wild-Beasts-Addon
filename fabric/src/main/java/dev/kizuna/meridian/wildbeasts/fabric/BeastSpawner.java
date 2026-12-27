@@ -1,0 +1,244 @@
+package dev.kizuna.meridian.wildbeasts.fabric;
+
+import dev.kizuna.meridian.humanoid.fabric.HumanoidSpeciesBirths;
+import dev.kizuna.meridian.humanoid.server.HumanoidTier;
+import dev.kizuna.meridian.vanilla.fabric.VanillaDamageFabric;
+import dev.kizuna.meridian.wildbeasts.server.BeastSpecies;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.SplittableRandom;
+import java.util.UUID;
+import java.util.random.RandomGenerator;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * 野兽自己的刷新：每名玩家隔一阵试一次，成了就在远处、谁也看不见的地方出一群或一只。
+ * 哪片群系出哪几种写在群系标签 {@code spawns_<种>} 里；不跟着区块生成走，所以走过的老地方照样会有。
+ */
+final class BeastSpawner {
+    static final int NEAREST = 48;
+    static final int FARTHEST = 80;
+    /** 床和村钟这么近就算有人住。 */
+    private static final int HOME_RANGE = 48;
+    /** 玩家身边这个范围里已经有野兽，就不再添。 */
+    private static final double CROWD_RANGE = 96;
+    private static final int TICKS_PER_SECOND = 20;
+    private static final int TRIES = 12;
+    private static final int SPREAD = 3;
+    /** 偏离视线这个角度以内都算看得见，比最宽的视野还宽一点。 */
+    private static final double SIGHT_COSINE = Math.cos(Math.toRadians(75));
+
+    private final Map<UUID, Long> next = new HashMap<>();
+    private final RandomGenerator random = new SplittableRandom();
+
+    void tick(MinecraftServer server, WildBeastConfig config) {
+        long now = server.getTickCount();
+        if (now % TICKS_PER_SECOND != 0) {
+            return;
+        }
+        var players = server.getPlayerList().getPlayers();
+        next.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
+        long interval = (long) config.spawnIntervalSeconds() * TICKS_PER_SECOND;
+        for (var player : players) {
+            // 刚进来的随机错开，免得大家同一刻试。
+            long due = next.computeIfAbsent(player.getUUID(), id -> now + random.nextLong(interval) + 1);
+            if (now < due) {
+                continue;
+            }
+            next.put(player.getUUID(), now + interval);
+            ServerLevel level = player.level();
+            if (random.nextDouble() < config.spawnChance() && allowed(server, player, config)) {
+                find(level, player)
+                        .filter(site -> random.nextDouble() < site.species().outAndAbout(level.isDarkOutside()))
+                        .ifPresent(site -> appear(level, site, config));
+            }
+        }
+    }
+
+    static boolean allowed(MinecraftServer server, ServerPlayer player, WildBeastConfig config) {
+        ServerLevel level = player.level();
+        if (player.isSpectator() || !level.getGameRules().get(GameRules.SPAWN_MOBS)
+                || !level.getEntitiesOfClass(WildBeast.class, player.getBoundingBox().inflate(CROWD_RANGE))
+                        .isEmpty()) {
+            return false;
+        }
+        int alive = 0;
+        for (var each : server.getAllLevels()) {
+            for (var type : WildBeastEntities.types().values()) {
+                alive += each.getEntities(type, LivingEntity::isAlive).size();
+            }
+        }
+        return alive < config.maxBeasts();
+    }
+
+    static TagKey<Biome> biomes(BeastSpecies species) {
+        return TagKey.create(Registries.BIOME, WildBeastEntities.id("spawns_" + species.id()));
+    }
+
+    private void appear(ServerLevel level, Site site, WildBeastConfig config) {
+        if (site.species() == BeastSpecies.MOUNTAIN_WOLF) {
+            spawnPack(level, site.spot(), config, random);
+        } else {
+            spawnGroup(level, site.spot(), site.species(), config, random);
+        }
+    }
+
+    /** 这片群系会出的种里按份数挑一种。 */
+    static Optional<BeastSpecies> pick(Holder<Biome> biome, RandomGenerator random) {
+        var local = BeastSpecies.values().stream().filter(species -> biome.is(biomes(species))).toList();
+        int total = local.stream().mapToInt(species -> species.herd().weight()).sum();
+        if (total == 0) {
+            return Optional.empty();
+        }
+        int left = random.nextInt(total);
+        for (var species : local) {
+            left -= species.herd().weight();
+            if (left < 0) {
+                return Optional.of(species);
+            }
+        }
+        throw new IllegalStateException("份数加错了");
+    }
+
+    private record Site(BlockPos spot, BeastSpecies species) { }
+
+    private Optional<Site> find(ServerLevel level, ServerPlayer player) {
+        for (int i = 0; i < TRIES; i++) {
+            BlockPos column = around(player.blockPosition(), random);
+            if (!level.isPositionEntityTicking(column)) {
+                continue;
+            }
+            BlockPos spot = surface(level, column);
+            var species = pick(level.getBiome(spot), random).orElse(null);
+            if (species != null && standable(level, spot, species) && hidden(level, spot, species)
+                    && !inhabited(level, spot)) {
+                return Optional.of(new Site(spot, species));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** 玩家周围一圈上随便一处。 */
+    static BlockPos around(BlockPos center, RandomGenerator random) {
+        double angle = random.nextDouble() * Math.TAU;
+        double distance = random.nextDouble(NEAREST + 1, FARTHEST - 1);
+        return center.offset((int) Math.round(Math.cos(angle) * distance), 0,
+                (int) Math.round(Math.sin(angle) * distance));
+    }
+
+    private static BlockPos surface(ServerLevel level, BlockPos column) {
+        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
+    }
+
+    private static boolean standable(ServerLevel level, BlockPos spot, BeastSpecies species) {
+        var type = WildBeastEntities.type(species);
+        return SpawnPlacementTypes.ON_GROUND.isSpawnPositionOk(level, spot, type)
+                && level.noCollision(type.getSpawnAABB(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5));
+    }
+
+    /** 离每个玩家都够远，而且没有谁正看得见。 */
+    static boolean hidden(ServerLevel level, BlockPos spot, BeastSpecies species) {
+        Vec3 middle = Vec3.atBottomCenterOf(spot).add(0, species.shape().height(), 0);
+        for (var player : level.players()) {
+            if (!player.isSpectator() && (player.distanceToSqr(middle) < NEAREST * NEAREST || sees(player, middle))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static boolean sees(LivingEntity viewer, Vec3 point) {
+        Vec3 eye = viewer.getEyePosition();
+        if (viewer.getLookAngle().dot(point.subtract(eye).normalize()) < SIGHT_COSINE) {
+            return false;
+        }
+        return viewer.level().clip(new ClipContext(eye, point, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE,
+                viewer)).getType() == HitResult.Type.MISS;
+    }
+
+    static boolean inhabited(ServerLevel level, BlockPos spot) {
+        return level.getPoiManager().findClosest(type -> type.is(PoiTypes.HOME) || type.is(PoiTypes.MEETING), spot,
+                HOME_RANGE, PoiManager.Occupancy.ANY).isPresent();
+    }
+
+    /** 出一群山狼：年岁最大的领头。 */
+    static List<MountainWolf> spawnPack(ServerLevel level, BlockPos center, WildBeastConfig config,
+                                        RandomGenerator random) {
+        var pack = spawnGroup(level, center, BeastSpecies.MOUNTAIN_WOLF, config, random).stream()
+                .map(MountainWolf.class::cast).toList();
+        pack.stream().max(Comparator.comparingDouble(BeastSpawner::age)).ifPresent(leader -> {
+            var membership = new BeastPack(UUID.randomUUID(), leader.getUUID(), pack.size());
+            pack.forEach(wolf -> wolf.join(membership));
+        });
+        return pack;
+    }
+
+    /** 出一群或一只：各自抽档，真炁的最多一只。 */
+    static List<WildBeast> spawnGroup(ServerLevel level, BlockPos center, BeastSpecies species,
+                                      WildBeastConfig config, RandomGenerator random) {
+        int size = random.nextInt(species.herd().least(), species.herd().most() + 1);
+        var group = new ArrayList<WildBeast>();
+        boolean master = false;
+        for (int i = 0; i < size; i++) {
+            HumanoidTier tier = WildBeastsFabric.naturalTier(config, random);
+            if (tier == HumanoidTier.TRUE_QI && master) {
+                tier = HumanoidTier.WANDERING_QI;
+            }
+            master |= tier == HumanoidTier.TRUE_QI;
+            var beast = spawn(level, place(level, center, species, i, random), species, tier, random);
+            if (beast != null) {
+                group.add(beast);
+            }
+        }
+        return group;
+    }
+
+    private static BlockPos place(ServerLevel level, BlockPos center, BeastSpecies species, int index,
+                                  RandomGenerator random) {
+        if (index == 0) {
+            return center;
+        }
+        BlockPos near = center.offset(random.nextInt(-SPREAD, SPREAD + 1), 0, random.nextInt(-SPREAD, SPREAD + 1));
+        BlockPos spot = surface(level, near);
+        return Math.abs(spot.getY() - center.getY()) <= SPREAD && standable(level, spot, species)
+                && hidden(level, spot, species) ? spot : center;
+    }
+
+    private static WildBeast spawn(ServerLevel level, BlockPos spot, BeastSpecies species, HumanoidTier tier,
+                                   RandomGenerator random) {
+        var beast = WildBeastEntities.type(species).create(level, EntitySpawnReason.NATURAL);
+        if (beast == null) {
+            return null;
+        }
+        beast.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, random.nextFloat() * 360, 0);
+        beast.finalizeSpawn(level, level.getCurrentDifficultyAt(spot), EntitySpawnReason.NATURAL, null);
+        HumanoidSpeciesBirths.birth(beast, tier);
+        return level.addFreshEntity(beast) ? beast : null;
+    }
+
+    private static double age(WildBeast beast) {
+        return VanillaDamageFabric.inspectBody(beast).map(body -> body.getVitality().getAgeSeconds()).orElse(0.0);
+    }
+}

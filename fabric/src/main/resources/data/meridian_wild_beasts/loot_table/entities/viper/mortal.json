@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "meridian_wild_beasts:viper_skin",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "meridian_wild_beasts:viper_gall",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "meridian_wild_beasts:entities/viper/mortal"
+}

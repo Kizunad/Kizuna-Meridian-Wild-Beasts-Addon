@@ -1,0 +1,31 @@
+description = '江湖野兽的四足身体模板、按年数出生和公共内容包（不依赖 Minecraft）。'
+
+dependencies {
+    api 'local.meridian:server'
+    implementation 'dev.kizuna.meridian.human:server'
+    testImplementation libs.junit4
+}
+
+sourceSets {
+    tooling {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+// 功法库按内容命名空间从类路径读 META-INF/kizuna_meridian/addons/meridian_wild_beasts.pb，解析目录绑定的模板。
+def contentDirectory = layout.buildDirectory.dir('generated/beast-content')
+def exportBundle = tasks.register('exportBeastBundle', JavaExec) {
+    classpath = sourceSets.tooling.runtimeClasspath
+    mainClass = 'dev.kizuna.meridian.wildbeasts.tooling.ExportBeastBundle'
+    args contentDirectory.get().asFile.absolutePath
+    inputs.files(sourceSets.main.output)
+    inputs.files(configurations.runtimeClasspath)
+    outputs.dir(contentDirectory)
+}
+tasks.named('jar') { from(exportBundle) }
+tasks.named('test') {
+    useJUnit()
+    dependsOn exportBundle
+    classpath += files(contentDirectory)
+}

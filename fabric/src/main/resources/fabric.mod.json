@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "meridian_wild_beasts",
+  "version": "${version}",
+  "name": "Kizuna's Meridian Wild Beasts",
+  "description": "Adds wild beasts with four-legged bodies and meridians.\n江湖里的野兽：有部位、有经脉，活得越久越壮。",
+  "authors": [
+    "Kizunad"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Kizunad/Kizuna-Meridian-Wild-Beasts-Addon",
+    "sources": "https://github.com/Kizunad/Kizuna-Meridian-Wild-Beasts-Addon",
+    "issues": "https://github.com/Kizunad/Kizuna-Meridian-Wild-Beasts-Addon/issues"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "icon": "assets/meridian_wild_beasts/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.kizuna.meridian.wildbeasts.fabric.WildBeastsFabric"
+    ],
+    "client": [
+      "dev.kizuna.meridian.wildbeasts.fabric.client.WildBeastsClient"
+    ]
+  },
+  "custom": {
+    "meridian_technique:catalogs": [
+      "data/meridian_wild_beasts/technique_catalog.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/tiger.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/white_brow_tiger.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/leopard.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/dhole.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/bear.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/horse.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/donkey.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/eagle.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/golden_eagle.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/viper.txtpb",
+      "data/meridian_wild_beasts/technique_catalogs/dark_serpent.txtpb"
+    ]
+  },
+  "depends": {
+    "fabric-api": "*",
+    "meridian_humanoid_host": "*",
+    "meridian_technique": "*",
+    "meridian_vanilla_damage": "*",
+    "meridian_vanilla_healing": "*",
+    "kizuna_players_animation": "*",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabricloader": ">=0.20.1",
+    "meridian_framework": "*",
+    "meridian_human_host": "*"
+  },
+  "mixins": [
+    "meridian_wild_beasts.mixins.json"
+  ]
+}

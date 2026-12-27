@@ -1,0 +1,38 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+apply from: new File(rootDir.parentFile, 'Kizuna-Meridian-Mod-Framework/scripts/workspace.gradle')
+rootProject.name = 'kizuna-meridian-wild-beasts-addon'
+include 'server', 'fabric'
+
+kizunaWorkspace.includeSource('framework', [
+        server: ['local.meridian:server', 'dev.kizuna.meridian:server'],
+        client: ['local.meridian:client', 'dev.kizuna.meridian:client']
+])
+kizunaWorkspace.includeSource('humanoid-threatening', [
+        fabric: 'dev.kizuna.meridian.humanoid:fabric',
+        server: 'dev.kizuna.meridian.humanoid:server'
+])
+kizunaWorkspace.includeSource('vanilla-damage', [
+        fabric: 'dev.kizuna.meridian.vanilla:fabric',
+        server: 'dev.kizuna.meridian.vanilla:server'
+])
+kizunaWorkspace.includeSource('vanilla-healing', [
+        fabric: 'dev.kizuna.meridian.healing:fabric',
+        server: 'dev.kizuna.meridian.healing:server'
+])
+kizunaWorkspace.includeSource('technique', [
+        fabric: 'dev.kizuna.meridian.technique:fabric',
+        shared: 'dev.kizuna.meridian.technique:shared',
+        server: 'dev.kizuna.meridian.technique:server'
+])
+kizunaWorkspace.includeSource('human', [
+        shared: ['dev.kizuna.meridian.human:shared'],
+        server: 'dev.kizuna.meridian.human:server'
+])
+kizunaWorkspace.includeSource('players-animation', ['': 'dev.kizuna:kizuna-players-animation'])

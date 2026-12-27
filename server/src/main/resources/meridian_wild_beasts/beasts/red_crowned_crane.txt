@@ -1,0 +1,41 @@
+models red_crowned_crane red_crowned_crane red_crowned_crane
+shape 1 0.65 1.12 1.6 1 1 0 0.925 0.3375
+temper 0 8 0.15 0
+years 2 15 15 50 50 100
+herd 2 4 2
+flight 8 10 12 7
+hp 12.44 20.24 5.53 11.06 0.2
+neck 249 147 1490
+breast 356 214 3400
+wing 178 121 2120
+leg 231 161 2340
+gait walk 0.6369
+box head/head 0.0022 1.5754 0.6711 0.0847 0.0846 0.2554
+box head/jaw 0 1.525 0.7438 0.0222 0.0147 0.146
+box head/neck 0 0.993 0.3948 0.0726 0.156 0.132
+box head/neck_b 0 1.2156 0.4718 0.0609 0.1398 0.0702
+box head/neck_c 0 1.4206 0.4711 0.0554 0.1244 0.0712
+box body/body 0 0.8437 0.0062 0.164 0.2077 0.4317
+box body/tail -0.0022 0.8402 -0.4828 0.1362 0.0565 0.1432
+box talons/l_leg_upper 0.0813 0.5493 -0.0312 0.057 0.1383 0.082
+box talons/l_leg_lower 0.0813 0.2496 -0.0281 0.0335 0.2089 0.0366
+box talons/l_leg_foot 0.0837 0.0269 0.0243 0.097 0.0269 0.1383
+box talons/r_leg_upper -0.0813 0.5493 -0.0312 0.057 0.1383 0.082
+box talons/r_leg_lower -0.0813 0.2496 -0.0281 0.0335 0.2089 0.0366
+box talons/r_leg_foot -0.0837 0.0269 0.0243 0.097 0.0269 0.1383
+box left_wing/l_wing_arm 0.325 0.95 0.1812 0.1655 0.028 0.1092
+box left_wing/l_wing_ter 0.3273 0.9514 -0.125 0.1648 0.017 0.2265
+box left_wing/l_wing_fore 0.6406 0.9859 0.1875 0.1819 0.0272 0.11
+box left_wing/l_wing_sec 0.6445 0.9864 -0.118 0.1718 0.0189 0.228
+box left_wing/l_wing_hand 0.8938 0.95 0.1875 0.1045 0.0232 0.0983
+box left_wing/l_wing_prim_in 1.0108 0.9374 -0.0543 0.1934 0.0154 0.2172
+box left_wing/l_wing_prim_out 1.1248 0.9512 0.112 0.2748 0.0157 0.1735
+box left_wing/l_wing_plume 0.2827 0.9872 -0.2166 0.1727 0.0253 0.2511
+box right_wing/r_wing_arm -0.325 0.95 0.1812 0.1655 0.028 0.1092
+box right_wing/r_wing_ter -0.3273 0.9514 -0.125 0.1648 0.017 0.2265
+box right_wing/r_wing_fore -0.6406 0.9859 0.1875 0.1819 0.0272 0.11
+box right_wing/r_wing_sec -0.6445 0.9864 -0.118 0.1718 0.0189 0.228
+box right_wing/r_wing_hand -0.8938 0.95 0.1875 0.1045 0.0232 0.0983
+box right_wing/r_wing_prim_in -1.0108 0.9374 -0.0543 0.1934 0.0154 0.2172
+box right_wing/r_wing_prim_out -1.1248 0.9512 0.112 0.2748 0.0157 0.1735
+box right_wing/r_wing_plume -0.2827 0.9872 -0.2166 0.1727 0.0253 0.2511

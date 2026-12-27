@@ -1,0 +1,15 @@
+tiger
+leopard
+dhole
+bear
+horse
+donkey
+white_brow_tiger
+eagle
+viper
+golden_eagle
+red_crowned_crane
+egret
+cormorant
+golden_pheasant
+dark_serpent

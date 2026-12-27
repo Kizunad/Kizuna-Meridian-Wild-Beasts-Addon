@@ -1,0 +1,132 @@
+# 驴的天性，由 beasts/catalogs.py 生成。时刻对着剪辑，数值都是占位。
+schema_version: 1
+namespace: "meridian_wild_beasts"
+binding_templates { id: "meridian_wild_beasts:donkey" version: 1 }
+
+definitions {
+  id: "meridian_wild_beasts:donkey_kick"
+  version: 1
+  category: ATTACK
+  minimum_realm: WANDERING_QI
+  innate: true
+  slots {
+    id: "leg_muscles"
+    module: TISSUE
+    tags: "meridian_wild_beasts:leg_muscle"
+    minimum_count: 1
+    maximum_count: 4
+  }
+  cost {}
+  phases {
+    warmup_millis: 420
+    active_millis: 220
+    recovery_millis: 760
+    interruptible_by_damage: false
+  }
+  effects {
+    at_millis: 340
+    work {
+      slot_id: "leg_muscles"
+      force { value: 0 unit: NEWTON }
+      power { value: 1260 unit: WATT }
+      duration { value: 0.18 unit: SECOND }
+    }
+  }
+  effects {
+    at_millis: 475
+    limb_strike {
+      shape: SECTOR
+      facing: STRIKE_BACKWARD
+      distance { value: 2.18 unit: METER }
+      angle { value: 60 unit: DEGREE }
+      multiplier { value: 1.8 unit: RATIO }
+      maximum_targets: 2
+      cast_target_limit: 2
+      leg: REAR_LEG
+      damage_type_id: "meridian_wild_beasts:donkey_kick"
+      knockback_kind: PUSH
+      knockback { value: 1.6 unit: RATIO }
+      knockback_when_blocked: false
+      last_strike: true
+      dedup_group: "donkey_kick"
+    }
+  }
+  cooldown_millis: 3000
+  movement_speed_multiplier: 0
+}
+
+definitions {
+  id: "meridian_wild_beasts:donkey_rear"
+  version: 1
+  category: ATTACK
+  minimum_realm: WANDERING_QI
+  innate: true
+  slots {
+    id: "leg_muscles"
+    module: TISSUE
+    tags: "meridian_wild_beasts:leg_muscle"
+    minimum_count: 1
+    maximum_count: 4
+  }
+  cost {}
+  phases {
+    warmup_millis: 600
+    active_millis: 760
+    recovery_millis: 840
+    interruptible_by_damage: true
+  }
+  effects {
+    at_millis: 430
+    work {
+      slot_id: "leg_muscles"
+      force { value: 0 unit: NEWTON }
+      power { value: 840 unit: WATT }
+      duration { value: 0.3 unit: SECOND }
+    }
+  }
+  effects {
+    at_millis: 700
+    limb_strike {
+      shape: SECTOR
+      facing: STRIKE_FORWARD
+      distance { value: 2.01 unit: METER }
+      angle { value: 70 unit: DEGREE }
+      multiplier { value: 1 unit: RATIO }
+      maximum_targets: 2
+      cast_target_limit: 2
+      leg: BOTH_LEGS
+      damage_type_id: "meridian_wild_beasts:donkey_rear"
+      knockback_kind: PUSH
+      knockback { value: 0.8 unit: RATIO }
+      knockback_when_blocked: false
+      last_strike: true
+      dedup_group: "donkey_rear"
+    }
+  }
+  cooldown_millis: 6000
+  movement_speed_multiplier: 0
+}
+
+books {
+  id: "meridian_wild_beasts:donkey_instinct"
+  display_name: "驴的天性"
+  head_rules {
+    require_grounded: true
+    base_damage { value: 4 unit: DAMAGE_POINT }
+  }
+  leg_rules {
+    ignore_held_items: true
+    require_grounded: true
+    base_damage { value: 4 unit: DAMAGE_POINT }
+    armor_damage { value: 0 unit: DAMAGE_POINT }
+    durability_cost: 1
+  }
+}
+volumes {
+  id: "meridian_wild_beasts:donkey_hunt"
+  book_id: "meridian_wild_beasts:donkey_instinct"
+  display_name: "尥蹶子"
+  scroll_item: false
+  techniques { id: "meridian_wild_beasts:donkey_kick" version: 1 }
+  techniques { id: "meridian_wild_beasts:donkey_rear" version: 1 }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "meridian_wild_beasts:egret_plume",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "meridian_wild_beasts:entities/egret/wandering_qi"
+}

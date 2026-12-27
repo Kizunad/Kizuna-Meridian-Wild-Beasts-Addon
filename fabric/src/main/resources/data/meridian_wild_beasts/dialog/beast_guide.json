@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:dialog_list",
+  "title": {
+    "translate": "guide.meridian_wild_beasts.title"
+  },
+  "dialogs": [
+    "meridian_wild_beasts:guide/mountain_wolf",
+    "meridian_wild_beasts:guide/tiger",
+    "meridian_wild_beasts:guide/leopard",
+    "meridian_wild_beasts:guide/dhole",
+    "meridian_wild_beasts:guide/bear",
+    "meridian_wild_beasts:guide/horse",
+    "meridian_wild_beasts:guide/donkey",
+    "meridian_wild_beasts:guide/white_brow_tiger",
+    "meridian_wild_beasts:guide/eagle",
+    "meridian_wild_beasts:guide/golden_eagle",
+    "meridian_wild_beasts:guide/red_crowned_crane",
+    "meridian_wild_beasts:guide/egret",
+    "meridian_wild_beasts:guide/cormorant",
+    "meridian_wild_beasts:guide/golden_pheasant",
+    "meridian_wild_beasts:guide/viper",
+    "meridian_wild_beasts:guide/dark_serpent"
+  ],
+  "columns": 2,
+  "button_width": 150,
+  "exit_action": {
+    "label": {
+      "translate": "gui.done"
+    }
+  }
+}

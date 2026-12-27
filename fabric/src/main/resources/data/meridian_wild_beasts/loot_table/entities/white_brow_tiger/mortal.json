@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "meridian_wild_beasts:white_brow_pelt",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "meridian_wild_beasts:white_brow_skull",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "meridian_wild_beasts:entities/white_brow_tiger/mortal"
+}

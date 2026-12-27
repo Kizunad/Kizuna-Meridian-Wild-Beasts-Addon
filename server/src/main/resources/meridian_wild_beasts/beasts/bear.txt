@@ -1,0 +1,40 @@
+models bear bear_qi bear_true
+shape 1.2 1.16 1.39 1.12 1.1 1.2 0 1.0125 0.525
+temper 0 50 0.29 6
+years 3 7 7 20 20 60
+herd 1 1 1
+hp 27 21.6 39.7 32.4 21.6 7.21 0.35
+jaw 1320 1230 16200
+neck 1540 1500 22800
+chest 1100 1090 26000
+loin 1100 1090 26000
+tail 87.8 54.5 1950
+foreleg 1100 1230 32500
+hindleg 1430 1630 35800
+gait walk 0.765
+gait stalk 0.54
+gait trot 1.575
+gait run 2.325
+move roar 6 12 front
+move slam 1.2 3 front
+move rend 0 1.9 front
+move swipe 0 2.7 front
+box head/head 0 1.0474 1.0624 0.2876 0.2276 0.3176
+box head/jaw 0 0.8456 1.1475 0.09 0.0731 0.165
+box neck 0 0.9511 0.6202 0.3108 0.3164 0.2314
+box chest 0 0.8947 0.3 0.3867 0.4253 0.33
+box rump 0 0.8587 -0.4425 0.315 0.3563 0.4725
+box front_left_leg/l_fore_upper 0.2325 0.5111 0.33 0.1275 0.0439 0.165
+box front_left_leg/l_fore_lower 0.2325 0.3262 0.3113 0.12 0.2213 0.1313
+box front_left_leg/l_fore_foot 0.225 0.0656 0.4474 0.1313 0.0656 0.2224
+box front_right_leg/r_fore_upper -0.2325 0.5111 0.33 0.1275 0.0439 0.165
+box front_right_leg/r_fore_lower -0.2325 0.3262 0.3113 0.12 0.2213 0.1313
+box front_right_leg/r_fore_foot -0.225 0.0656 0.4474 0.1313 0.0656 0.2224
+box hind_left_leg/l_hind_upper 0.2137 0.4961 -0.615 0.1237 0.1039 0.2428
+box hind_left_leg/l_hind_lower 0.2175 0.2963 -0.69 0.105 0.1837 0.12
+box hind_left_leg/l_hind_foot 0.2175 0.06 -0.5393 0.1237 0.06 0.2782
+box hind_right_leg/r_hind_upper -0.2137 0.4961 -0.615 0.1237 0.1039 0.2428
+box hind_right_leg/r_hind_lower -0.2175 0.2963 -0.69 0.105 0.1837 0.12
+box hind_right_leg/r_hind_foot -0.2175 0.06 -0.5393 0.1237 0.06 0.2782
+box tail/tail_a 0 0.945 -0.9525 0.075 0.075 0.0525
+box tail/tail_b 0 0.9038 -1.0163 0.0525 0.0562 0.0338

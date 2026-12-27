@@ -1,0 +1,39 @@
+models eagle eagle_qi eagle_true
+shape 1 0.62 0.71 0.6 1.1 1.2 0 0.5438 0.1875
+temper 0 8 0.16 2
+years 1 5 5 12 12 35
+herd 1 1 2
+flight 8 17 13 7
+hp 9.54 15.55 4.24 8.48 0.2
+neck 175 93.9 875
+breast 250 136.6 2000
+wing 125 76.8 1250
+leg 162 102 1380
+gait walk 0.5601
+move strike 0 7 front
+move peck 0 1.1 front
+box head/head 0 0.5719 0.4094 0.0887 0.0812 0.1281
+box head/neck 0 0.5384 0.2313 0.0844 0.1012 0.0947
+box head/jaw 0 0.5156 0.4688 0.0238 0.0125 0.0406
+box body/body 0 0.5031 -0.0531 0.125 0.1344 0.2844
+box body/tail 0.0012 0.4995 -0.4238 0.1645 0.0161 0.1762
+box left_wing/l_wing_arm 0.2156 0.5766 0.1 0.1181 0.0259 0.065
+box left_wing/l_wing_ter 0.2219 0.5691 -0.1188 0.1221 0.0209 0.1588
+box left_wing/l_wing_fore 0.4625 0.5734 0.0656 0.1544 0.0247 0.1075
+box left_wing/l_wing_sec 0.4734 0.56 -0.1791 0.1614 0.0244 0.1603
+box left_wing/l_wing_hand 0.6781 0.5687 0.0781 0.0906 0.0219 0.0906
+box left_wing/l_wing_prim_in 0.7807 0.5312 -0.1012 0.1991 0.0125 0.1715
+box left_wing/l_wing_prim_out 0.9615 0.5466 -0.0107 0.2652 0.0147 0.1841
+box right_wing/r_wing_arm -0.2156 0.5766 0.1 0.1181 0.0259 0.065
+box right_wing/r_wing_ter -0.2219 0.5691 -0.1188 0.1221 0.0209 0.1588
+box right_wing/r_wing_fore -0.4625 0.5734 0.0656 0.1544 0.0247 0.1075
+box right_wing/r_wing_sec -0.4734 0.56 -0.1791 0.1614 0.0244 0.1603
+box right_wing/r_wing_hand -0.6781 0.5687 0.0781 0.0906 0.0219 0.0906
+box right_wing/r_wing_prim_in -0.7807 0.5312 -0.1012 0.1991 0.0125 0.1715
+box right_wing/r_wing_prim_out -0.9615 0.5466 -0.0107 0.2652 0.0147 0.1841
+box talons/l_leg_upper 0.075 0.3313 -0.0563 0.0531 0.1313 0.0813
+box talons/l_leg_lower 0.075 0.1313 -0.0625 0.0281 0.1 0.0312
+box talons/l_leg_foot 0.0774 0.0203 -0.0344 0.0914 0.0203 0.1281
+box talons/r_leg_upper -0.075 0.3313 -0.0563 0.0531 0.1313 0.0813
+box talons/r_leg_lower -0.075 0.1313 -0.0625 0.0281 0.1 0.0312
+box talons/r_leg_foot -0.0761 0.0203 -0.0344 0.0926 0.0203 0.1281
