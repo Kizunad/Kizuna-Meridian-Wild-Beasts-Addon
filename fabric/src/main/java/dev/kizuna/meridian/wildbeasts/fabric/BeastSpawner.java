@@ -15,6 +15,7 @@ import java.util.UUID;
 import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +26,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -47,6 +51,10 @@ final class BeastSpawner {
     private static final int TICKS_PER_SECOND = 20;
     private static final int TRIES = 12;
     private static final int SPREAD = 3;
+    /** 比这更远的玩家当作看不见；原版判断活物互相看得见也只到这么远。 */
+    static final int SIGHT_RANGE = 128;
+    /** 落点往外这么宽都要已载入：装得下散开站的一群，再加最大的身子。不能超过一个区块宽。 */
+    private static final int SITE_MARGIN = 8;
     /** 偏离视线这个角度以内都算看得见，比最宽的视野还宽一点。 */
     private static final double SIGHT_COSINE = Math.cos(Math.toRadians(75));
 
@@ -122,12 +130,12 @@ final class BeastSpawner {
         throw new IllegalStateException("份数加错了");
     }
 
-    private record Site(BlockPos spot, BeastSpecies species) { }
+    record Site(BlockPos spot, BeastSpecies species) { }
 
-    private Optional<Site> find(ServerLevel level, ServerPlayer player) {
+    Optional<Site> find(ServerLevel level, ServerPlayer player) {
         for (int i = 0; i < TRIES; i++) {
             BlockPos column = around(player.blockPosition(), random);
-            if (!level.isPositionEntityTicking(column)) {
+            if (!level.isPositionEntityTicking(column) || !settled(level, column)) {
                 continue;
             }
             BlockPos spot = surface(level, column);
@@ -146,6 +154,27 @@ final class BeastSpawner {
         double distance = random.nextDouble(NEAREST + 1, FARTHEST - 1);
         return center.offset((int) Math.round(Math.cos(angle) * distance), 0,
                 (int) Math.round(Math.sin(angle) * distance));
+    }
+
+    /**
+     * 这一块已经在内存里，读它不用等。刷新在主线程上跑，绝不能让它去等区块生成：{@code isLoaded}、
+     * {@code hasChunk} 只看有没有人要这一块，还没生成完也算有，接着读方块照样停在那里等。
+     */
+    private static boolean present(Level level, int chunkX, int chunkZ) {
+        return level.getChunkSource().getChunkNow(chunkX, chunkZ) != null;
+    }
+
+    /** 落点连同四周都已载入，找地面、量身子、一群散开站都不会碰到没载入的区块。 */
+    static boolean settled(ServerLevel level, BlockPos column) {
+        for (int dx = -SITE_MARGIN; dx <= SITE_MARGIN; dx += 2 * SITE_MARGIN) {
+            for (int dz = -SITE_MARGIN; dz <= SITE_MARGIN; dz += 2 * SITE_MARGIN) {
+                if (!present(level, SectionPos.blockToSectionCoord(column.getX() + dx),
+                        SectionPos.blockToSectionCoord(column.getZ() + dz))) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private static BlockPos surface(ServerLevel level, BlockPos column) {
@@ -169,18 +198,33 @@ final class BeastSpawner {
         return true;
     }
 
+    /** 太远、背对着、隔着东西，或者中间有没载入的区块，都算看不见。 */
     static boolean sees(LivingEntity viewer, Vec3 point) {
         Vec3 eye = viewer.getEyePosition();
-        if (viewer.getLookAngle().dot(point.subtract(eye).normalize()) < SIGHT_COSINE) {
+        if (eye.distanceToSqr(point) > SIGHT_RANGE * SIGHT_RANGE
+                || viewer.getLookAngle().dot(point.subtract(eye).normalize()) < SIGHT_COSINE
+                || !clearOfGaps(viewer.level(), eye, point)) {
             return false;
         }
         return viewer.level().clip(new ClipContext(eye, point, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE,
                 viewer)).getType() == HitResult.Type.MISS;
     }
 
+    /** 视线经过的区块全都已载入。走法和 {@code clip} 用的是同一个，一格不差。 */
+    private static boolean clearOfGaps(Level level, Vec3 from, Vec3 to) {
+        return BlockGetter.traverseBlocks(from, to, level, (world, pos) -> present(world,
+                SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()))
+                        ? null : Boolean.FALSE, world -> Boolean.TRUE);
+    }
+
+    /** 附近有床或村钟。只查已载入的区块：没载入的要当场读盘。 */
     static boolean inhabited(ServerLevel level, BlockPos spot) {
-        return level.getPoiManager().findClosest(type -> type.is(PoiTypes.HOME) || type.is(PoiTypes.MEETING), spot,
-                HOME_RANGE, PoiManager.Occupancy.ANY).isPresent();
+        var homes = level.getPoiManager();
+        return ChunkPos.rangeClosed(ChunkPos.containing(spot), HOME_RANGE / SectionPos.SECTION_SIZE)
+                .filter(chunk -> present(level, chunk.x(), chunk.z()))
+                .flatMap(chunk -> homes.getInChunk(type -> type.is(PoiTypes.HOME) || type.is(PoiTypes.MEETING),
+                        chunk, PoiManager.Occupancy.ANY))
+                .anyMatch(home -> home.getPos().closerThan(spot, HOME_RANGE));
     }
 
     /** 出一群山狼：年岁最大的领头。 */
