@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -40,6 +41,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -60,6 +62,8 @@ public final class BeastFilm implements FabricClientGameTest {
     private static final int WIDTH = 1280;
     private static final int HEIGHT = 720;
     private static final int SETTLE = 20;
+    /** 物品栏一次摆得下几格。 */
+    private static final int PAGE = 36;
     private static final int TAIL = 8;
     private static final int HUNT_TICKS = 260;
     private static final int FLIGHT_TICKS = 420;
@@ -74,6 +78,9 @@ public final class BeastFilm implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext context) {
+        if (SteedFilm.only() || GoodsFilm.only()) {
+            return;
+        }
         context.getInput().resizeWindow(WIDTH, HEIGHT);
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             for (String rule : new String[] {"gamerule spawn_mobs false", "gamerule advance_time false",
@@ -96,6 +103,9 @@ public final class BeastFilm implements FabricClientGameTest {
             world.getServer().runCommand("gamemode spectator @a");
             // 先把每种的静态图拍齐，录像慢，中途断了也有东西看。
             for (var species : BeastSpecies.values()) {
+                if (!species.egg() || breed(species)) {
+                    continue; // 各种马在 SteedFilm 里拍
+                }
                 ranks(context, world, species);
             }
             for (var species : BeastSpecies.values()) {
@@ -285,25 +295,40 @@ public final class BeastFilm implements FabricClientGameTest {
         }
     }
 
+    /** 同一种兽里的一个品种，不是单独一种。 */
+    private static boolean breed(BeastSpecies species) {
+        return !species.kin().equals(species.id());
+    }
+
     /** 图鉴页和物品栏里的图标。 */
     private static void guide(ClientGameTestContext context, TestSingleplayerContext world) {
-        world.getServer().computeOnServer(host -> {
-            var inventory = player(host).getInventory();
-            int slot = 0;
-            for (var species : BeastSpecies.values()) {
-                inventory.setItem(slot++, new ItemStack(WildBeastEntities.egg(species)));
+        var items = new ArrayList<Item>();
+        for (var species : BeastSpecies.values()) {
+            if (species.egg()) {
+                items.add(WildBeastEntities.egg(species));
             }
-            for (var item : WildBeastItems.all()) {
-                inventory.setItem(slot++, new ItemStack(item));
-            }
-            return true;
-        });
-        context.waitTicks(SETTLE);
-        context.takeScreenshot("icons");
+        }
+        items.addAll(WildBeastItems.all());
+        items.addAll(WildBeastItems.tack());
+        for (int page = 0; page * PAGE < items.size(); page++) {
+            int first = page * PAGE;
+            world.getServer().computeOnServer(host -> {
+                var inventory = player(host).getInventory();
+                for (int slot = 0; slot < PAGE; slot++) {
+                    inventory.setItem(slot, first + slot < items.size() ? new ItemStack(items.get(first + slot)) : ItemStack.EMPTY);
+                }
+                return true;
+            });
+            context.waitTicks(SETTLE);
+            context.takeScreenshot("icons_" + (page + 1));
+        }
         world.getServer().runCommand("dialog show @a meridian_wild_beasts:beast_guide");
         context.waitTicks(SETTLE);
         context.takeScreenshot("guide");
         for (var species : BeastSpecies.values()) {
+            if (!species.egg() || breed(species)) {
+                continue; // 各种马合用马那一页
+            }
             world.getServer().runCommand("dialog show @a meridian_wild_beasts:guide/" + species.id());
             context.waitTicks(SETTLE);
             context.takeScreenshot("guide_" + species.id());
@@ -421,15 +446,12 @@ public final class BeastFilm implements FabricClientGameTest {
     }
 
     /** 把当前画面重画一遍再存，世界不多走一刻，相邻两帧就是相邻两刻。 */
-    static void capture(Minecraft client, Path path) {
+    private static void capture(Minecraft client, Path path) {
         var renderer = client.gameRenderer;
         var target = renderer.mainRenderTarget();
         renderer.update(DeltaTracker.ONE);
-        // 部位箱的线条要有人收才画得出来；平时是主循环在收，这里自己重画就得自己收。
-        try (var lines = client.levelRenderer.collectPerFrameRenderThreadGizmos()) {
-            renderer.extract(DeltaTracker.ONE, true);
-            renderer.render(DeltaTracker.ONE, true);
-        }
+        renderer.extract(DeltaTracker.ONE, true);
+        renderer.render(DeltaTracker.ONE, true);
         RenderSystem.getDevice().createCommandEncoder().submit();
         Screenshot.takeScreenshot(target, image -> {
             try (image) {

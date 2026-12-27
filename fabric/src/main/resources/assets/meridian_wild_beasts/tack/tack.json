@@ -1,0 +1,387 @@
+{
+ "barding_chitu": {
+  "bodies": [
+   "chitu"
+  ]
+ },
+ "barding_hequ": {
+  "bodies": [
+   "hequ"
+  ]
+ },
+ "barding_huangbiao": {
+  "bodies": [
+   "huangbiao"
+  ]
+ },
+ "barding_junma": {
+  "bodies": [
+   "junma"
+  ]
+ },
+ "barding_taxue": {
+  "bodies": [
+   "taxue"
+  ]
+ },
+ "barding_wuzhui": {
+  "bodies": [
+   "wuzhui"
+  ]
+ },
+ "barding_zhaoyebai": {
+  "bodies": [
+   "zhaoyebai"
+  ]
+ },
+ "escort_aijiao": {
+  "bodies": [
+   "aijiao"
+  ]
+ },
+ "escort_bailong": {
+  "bodies": [
+   "bailong"
+  ]
+ },
+ "escort_chitu": {
+  "bodies": [
+   "chitu"
+  ]
+ },
+ "escort_dayuan": {
+  "bodies": [
+   "dayuan"
+  ]
+ },
+ "escort_dian": {
+  "bodies": [
+   "dian"
+  ]
+ },
+ "escort_dilu": {
+  "bodies": [
+   "dilu"
+  ]
+ },
+ "escort_heizong": {
+  "bodies": [
+   "heizong"
+  ]
+ },
+ "escort_hequ": {
+  "bodies": [
+   "hequ"
+  ]
+ },
+ "escort_huangbiao": {
+  "bodies": [
+   "huangbiao"
+  ]
+ },
+ "escort_huangmao": {
+  "bodies": [
+   "huangmao"
+  ]
+ },
+ "escort_jueying": {
+  "bodies": [
+   "jueying"
+  ]
+ },
+ "escort_junma": {
+  "bodies": [
+   "junma"
+  ]
+ },
+ "escort_mongol": {
+  "bodies": [
+   "mongol"
+  ]
+ },
+ "escort_nag": {
+  "bodies": [
+   "nag"
+  ]
+ },
+ "escort_qingcong": {
+  "bodies": [
+   "qingcong"
+  ]
+ },
+ "escort_sichuan": {
+  "bodies": [
+   "sichuan"
+  ]
+ },
+ "escort_taxue": {
+  "bodies": [
+   "taxue"
+  ]
+ },
+ "escort_wuzhui": {
+  "bodies": [
+   "wuzhui"
+  ]
+ },
+ "escort_zaohong": {
+  "bodies": [
+   "zaohong"
+  ]
+ },
+ "escort_zhaoyebai": {
+  "bodies": [
+   "zhaoyebai"
+  ]
+ },
+ "escort_zhuahuang": {
+  "bodies": [
+   "zhuahuang"
+  ]
+ },
+ "escort_zhuifeng": {
+  "bodies": [
+   "zhuifeng"
+  ]
+ },
+ "official_aijiao": {
+  "bodies": [
+   "aijiao"
+  ]
+ },
+ "official_bailong": {
+  "bodies": [
+   "bailong"
+  ]
+ },
+ "official_chitu": {
+  "bodies": [
+   "chitu"
+  ]
+ },
+ "official_dayuan": {
+  "bodies": [
+   "dayuan"
+  ]
+ },
+ "official_dian": {
+  "bodies": [
+   "dian"
+  ]
+ },
+ "official_dilu": {
+  "bodies": [
+   "dilu"
+  ]
+ },
+ "official_heizong": {
+  "bodies": [
+   "heizong"
+  ]
+ },
+ "official_hequ": {
+  "bodies": [
+   "hequ"
+  ]
+ },
+ "official_huangbiao": {
+  "bodies": [
+   "huangbiao"
+  ]
+ },
+ "official_huangmao": {
+  "bodies": [
+   "huangmao"
+  ]
+ },
+ "official_jueying": {
+  "bodies": [
+   "jueying"
+  ]
+ },
+ "official_junma": {
+  "bodies": [
+   "junma"
+  ]
+ },
+ "official_mongol": {
+  "bodies": [
+   "mongol"
+  ]
+ },
+ "official_nag": {
+  "bodies": [
+   "nag"
+  ]
+ },
+ "official_qingcong": {
+  "bodies": [
+   "qingcong"
+  ]
+ },
+ "official_sichuan": {
+  "bodies": [
+   "sichuan"
+  ]
+ },
+ "official_taxue": {
+  "bodies": [
+   "taxue"
+  ]
+ },
+ "official_wuzhui": {
+  "bodies": [
+   "wuzhui"
+  ]
+ },
+ "official_zaohong": {
+  "bodies": [
+   "zaohong"
+  ]
+ },
+ "official_zhaoyebai": {
+  "bodies": [
+   "zhaoyebai"
+  ]
+ },
+ "official_zhuahuang": {
+  "bodies": [
+   "zhuahuang"
+  ]
+ },
+ "official_zhuifeng": {
+  "bodies": [
+   "zhuifeng"
+  ]
+ },
+ "plain_aijiao": {
+  "bodies": [
+   "aijiao"
+  ]
+ },
+ "plain_bailong": {
+  "bodies": [
+   "bailong"
+  ]
+ },
+ "plain_chitu": {
+  "bodies": [
+   "chitu"
+  ]
+ },
+ "plain_dayuan": {
+  "bodies": [
+   "dayuan"
+  ]
+ },
+ "plain_dian": {
+  "bodies": [
+   "dian"
+  ]
+ },
+ "plain_dilu": {
+  "bodies": [
+   "dilu"
+  ]
+ },
+ "plain_donkey": {
+  "bodies": [
+   "donkey"
+  ]
+ },
+ "plain_heizong": {
+  "bodies": [
+   "heizong"
+  ]
+ },
+ "plain_hequ": {
+  "bodies": [
+   "hequ"
+  ]
+ },
+ "plain_huangbiao": {
+  "bodies": [
+   "huangbiao"
+  ]
+ },
+ "plain_huangmao": {
+  "bodies": [
+   "huangmao"
+  ]
+ },
+ "plain_jueying": {
+  "bodies": [
+   "jueying"
+  ]
+ },
+ "plain_junma": {
+  "bodies": [
+   "junma"
+  ]
+ },
+ "plain_mongol": {
+  "bodies": [
+   "mongol"
+  ]
+ },
+ "plain_nag": {
+  "bodies": [
+   "nag"
+  ]
+ },
+ "plain_qingcong": {
+  "bodies": [
+   "qingcong"
+  ]
+ },
+ "plain_sichuan": {
+  "bodies": [
+   "sichuan"
+  ]
+ },
+ "plain_taxue": {
+  "bodies": [
+   "taxue"
+  ]
+ },
+ "plain_wuzhui": {
+  "bodies": [
+   "wuzhui"
+  ]
+ },
+ "plain_yema_mu": {
+  "bodies": [
+   "yema_mu"
+  ]
+ },
+ "plain_yema_tou": {
+  "bodies": [
+   "yema_tou"
+  ]
+ },
+ "plain_yema_xiao": {
+  "bodies": [
+   "yema_xiao"
+  ]
+ },
+ "plain_zaohong": {
+  "bodies": [
+   "zaohong"
+  ]
+ },
+ "plain_zhaoyebai": {
+  "bodies": [
+   "zhaoyebai"
+  ]
+ },
+ "plain_zhuahuang": {
+  "bodies": [
+   "zhuahuang"
+  ]
+ },
+ "plain_zhuifeng": {
+  "bodies": [
+   "zhuifeng"
+  ]
+ }
+}

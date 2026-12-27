@@ -6,6 +6,7 @@ import dev.kizuna.meridian.wildbeasts.server.BeastRank;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies;
 import dev.kizuna.meridian.wildbeasts.server.WildBeastContent;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -20,6 +21,7 @@ final class BeastRenderer extends MobRenderer<WildBeast, BeastRenderer.State, Be
 
     static final class State extends LivingEntityRenderState {
         BeastRank rank = BeastRank.UNOPENED;
+        List<String> tack = List.of();
     }
 
     private final BeastSpecies species;
@@ -32,6 +34,7 @@ final class BeastRenderer extends MobRenderer<WildBeast, BeastRenderer.State, Be
         for (var rank : BeastRank.values()) {
             models.put(rank, rank == BeastRank.UNOPENED ? model : new BeastModel(species.model(rank)));
         }
+        addLayer(new TackLayer(this, species));
     }
 
     static String geometry(String model) {
@@ -47,6 +50,7 @@ final class BeastRenderer extends MobRenderer<WildBeast, BeastRenderer.State, Be
     public void extractRenderState(WildBeast beast, State state, float partialTick) {
         // PA 在父类取状态时就要按这只的模型取帧，先换好。
         state.rank = beast.rank();
+        state.tack = beast.tack().stream().map(kind -> TackCatalog.piece(kind, species.model(beast.rank()))).toList();
         model = models.get(state.rank);
         super.extractRenderState(beast, state, partialTick);
         // 倒下后只在挨那一下时发红，不整段都红。

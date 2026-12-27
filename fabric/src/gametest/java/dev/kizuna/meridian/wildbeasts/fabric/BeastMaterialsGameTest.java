@@ -22,10 +22,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** 野兽身上的东西都有用处：配方读得进来，每样至少一张认得它；头狼长牙只在头狼嘴里；猎到少见的记一笔。 */
 public final class BeastMaterialsGameTest {
-    private static final int RECIPES = 24;
-    /** 要先做新东西才有用处的。 */
-    private static final Set<String> WAITING =
-            Set.of("white_brow_pelt", "white_brow_skull", "dark_serpent_scale", "dark_serpent_spine");
+    private static final int RECIPES = 34;
     private static final int CREDIT_TICKS = 100;
 
     @GameTest
@@ -41,11 +38,11 @@ public final class BeastMaterialsGameTest {
             String name = BuiltInRegistries.ITEM.getKey(item).getPath();
             boolean used = recipes.stream().flatMap(recipe -> recipe.value().placementInfo().ingredients().stream())
                     .anyMatch(ingredient -> ingredient.test(stack));
-            if (used == WAITING.contains(name)) {
+            if (!used) {
                 idle.add(name);
             }
         }
-        test.assertTrue(idle.isEmpty(), "用处和登记的对不上：" + idle);
+        test.assertTrue(idle.isEmpty(), "没有用处的：" + idle);
         test.succeed();
     }
 

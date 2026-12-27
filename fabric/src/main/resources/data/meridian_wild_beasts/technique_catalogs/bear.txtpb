@@ -246,7 +246,6 @@ volumes {
   id: "meridian_wild_beasts:bear_hunt"
   book_id: "meridian_wild_beasts:bear_instinct"
   display_name: "人立一砸"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:bear_slam" version: 1 }
   techniques { id: "meridian_wild_beasts:bear_swipe" version: 1 }
   techniques { id: "meridian_wild_beasts:bear_rend" version: 1 }

@@ -5,6 +5,7 @@ import dev.kizuna.meridian.human.server.HumanDamage;
 import dev.kizuna.meridian.humanoid.fabric.HumanoidSpeciesHooks;
 import dev.kizuna.meridian.humanoid.server.HumanoidTier;
 import dev.kizuna.meridian.humanoid.server.SpeciesBodyRules;
+import dev.kizuna.meridian.vanilla.fabric.DamageEquipmentOverrides;
 import dev.kizuna.meridian.vanilla.fabric.VanillaDamageFabric;
 import dev.kizuna.meridian.wildbeasts.server.AvianBuild;
 import dev.kizuna.meridian.wildbeasts.server.BeastBody;
@@ -117,6 +118,8 @@ public final class WildBeastsFabric implements ModInitializer {
             }
         });
         WildBeastEntities.register();
+        TackCommand.register();
+        DamageEquipmentOverrides.register(new BardingArmor());
         ServerLifecycleEvents.SERVER_STARTED.register(server -> spawner = new BeastSpawner());
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (spawner != null) {

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "meridian_wild_beasts:item/dark_scale_cuirass_icon"
+  }
+}

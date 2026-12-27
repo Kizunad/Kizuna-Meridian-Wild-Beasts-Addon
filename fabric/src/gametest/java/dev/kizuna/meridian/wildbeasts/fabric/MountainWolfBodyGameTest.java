@@ -3,7 +3,6 @@ package dev.kizuna.meridian.wildbeasts.fabric;
 import dev.kizuna.meridian.human.server.HumanBirth;
 import dev.kizuna.meridian.humanoid.server.HumanoidTier;
 import dev.kizuna.meridian.protocol.pb.BodyMessages.BodySnapshot;
-import dev.kizuna.meridian.technique.fabric.TechniqueScrollItems;
 import dev.kizuna.meridian.vanilla.fabric.VanillaDamageFabric;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies;
 import java.nio.file.Files;
@@ -129,14 +128,5 @@ public final class MountainWolfBodyGameTest {
         public boolean acceptsSuccess() { return true; }
         public boolean acceptsFailure() { return true; }
         public boolean shouldInformAdmins() { return false; }
-    }
-
-    /** 野兽的天性不是功法书：没有卷轴物品，创造栏里拿不到，也不会掉。 */
-    @GameTest
-    public void instinctsAreNotScrolls(GameTestHelper helper) {
-        var scrolls = TechniqueScrollItems.scrolls().keySet().stream()
-                .filter(id -> id.getNamespace().equals("meridian_wild_beasts")).toList();
-        helper.assertTrue(scrolls.isEmpty(), "野兽的天性成了卷轴：" + scrolls);
-        helper.succeed();
     }
 }

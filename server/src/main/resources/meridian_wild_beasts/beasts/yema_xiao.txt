@@ -1,0 +1,48 @@
+models yema_xiao yema_xiao yema_xiao
+clips horse
+shape 0.92 0.91 1.46 1.67 1 1 0 1.127 0.437
+temper 0 28 0.32 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 37.5 30 55 45 30 10 0.2
+jaw 2040 2140 31200
+neck 2380 2610 43800
+chest 1700 1900 50000
+loin 1700 1900 50000
+tail 136 95 3750
+foreleg 1700 2140 62500
+hindleg 2210 2850 68800
+gait walk 1.0005
+gait trot 2.07
+gait run 4.7725
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 1.5842 0.9464 0.1391 0.3023 0.3336
+box head/jaw 0 1.4474 0.949 0.0759 0.1854 0.2102
+box neck/neck 0 1.2315 0.5005 0.1578 0.3523 0.3103
+box neck/neck_b 0 1.6171 0.719 0.1014 0.2654 0.2376
+box chest 0 1.0781 0.2805 0.2397 0.3134 0.3035
+box rump 0 1.0724 -0.2645 0.2451 0.2904 0.368
+box front_left_leg/l_fore_upper 0.1466 0.7431 0.2818 0.0834 0.0389 0.1436
+box front_left_leg/l_fore_lower 0.1495 0.6038 0.276 0.0719 0.1782 0.1064
+box front_left_leg/l_fore_foot 0.1495 0.3335 0.2904 0.0734 0.1667 0.0867
+box front_left_leg/l_fore_hoof 0.1495 0.1092 0.3058 0.0736 0.1092 0.0979
+box front_right_leg/r_fore_upper -0.1466 0.7431 0.2818 0.0834 0.0389 0.1436
+box front_right_leg/r_fore_lower -0.1495 0.6038 0.276 0.0719 0.1782 0.1064
+box front_right_leg/r_fore_foot -0.1495 0.3335 0.2904 0.0734 0.1667 0.0867
+box front_right_leg/r_fore_hoof -0.1495 0.1092 0.3058 0.0736 0.1092 0.0979
+box hind_left_leg/l_hind_upper 0.1581 0.7896 -0.3725 0.0978 0.0959 0.202
+box hind_left_leg/l_hind_lower 0.1538 0.6699 -0.4006 0.0769 0.2156 0.1966
+box hind_left_leg/l_hind_foot 0.1495 0.368 -0.5319 0.0667 0.2013 0.09
+box hind_left_leg/l_hind_hoof 0.1495 0.1092 -0.4935 0.0736 0.1092 0.0979
+box hind_right_leg/r_hind_upper -0.1581 0.7896 -0.3725 0.0978 0.0959 0.202
+box hind_right_leg/r_hind_lower -0.1538 0.6699 -0.4006 0.0769 0.2156 0.1966
+box hind_right_leg/r_hind_foot -0.1495 0.368 -0.5319 0.0667 0.2013 0.09
+box hind_right_leg/r_hind_hoof -0.1495 0.1092 -0.4935 0.0736 0.1092 0.0979
+box tail/tail_a 0 1.1558 -0.6641 0.0431 0.1772 0.1156
+box tail/tail_b 0 0.8124 -0.7619 0.1095 0.2492 0.0968
+box tail/tail_c 0.0029 0.4657 -0.7877 0.0605 0.2021 0.0517
+kin horse
+own hurt_r halt buck collapse collapse_rise
+mount 0 1.4375 0.1092 1.6008 4.0365 8.2564 30
+tack plain

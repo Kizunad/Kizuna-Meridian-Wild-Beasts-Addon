@@ -39,6 +39,7 @@ public final class WildBeastEntities {
                     ? (type, level) -> new MountainWolf(cast(type), level)
                     : species.build() instanceof AvianBuild ? (type, level) -> new Bird(cast(type), level)
                     : species.build() instanceof SerpentBuild ? (type, level) -> new Snake(cast(type), level)
+                    : species.mount().isPresent() ? (type, level) -> new Steed(cast(type), level)
                     : (type, level) -> new SoloBeast(cast(type), level);
             // 杂项类别不占原版被动动物的名额；数量由本仓自己的调度管。
             var type = Registry.register(BuiltInRegistries.ENTITY_TYPE, id,
@@ -48,8 +49,11 @@ public final class WildBeastEntities {
                             .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
             SPECIES.put(type, species);
             TYPES.put(species, type);
-            FabricDefaultAttributeRegistry.register(type, WildBeast.attributes(species));
-            EGGS.put(species, egg(id, type));
+            FabricDefaultAttributeRegistry.register(type, species.mount().isPresent()
+                    ? Steed.attributes(species) : WildBeast.attributes(species));
+            if (species.egg()) {
+                EGGS.put(species, egg(id, type));
+            }
         }
         WildBeastItems.register();
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("wild_beasts"), FabricCreativeModeTab.builder()
@@ -58,6 +62,7 @@ public final class WildBeastEntities {
                 .displayItems((context, entries) -> {
                     EGGS.values().forEach(entries::accept);
                     WildBeastItems.all().forEach(entries::accept);
+                    WildBeastItems.tack().forEach(entries::accept);
                 }).build());
     }
 
@@ -87,6 +92,7 @@ public final class WildBeastEntities {
         return Collections.unmodifiableMap(TYPES);
     }
 
+    /** 图标还没画的种没有刷怪蛋，返回 null。 */
     public static Item egg(BeastSpecies species) {
         return EGGS.get(species);
     }

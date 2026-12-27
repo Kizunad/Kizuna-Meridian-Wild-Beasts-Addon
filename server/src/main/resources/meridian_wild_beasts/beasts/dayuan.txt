@@ -1,0 +1,48 @@
+models dayuan dayuan dayuan
+clips horse
+shape 1.17 1.16 1.84 2.13 1 1 0 1.4332 0.5557
+temper 0 32 0.36 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 48.6 38.9 71.3 58.3 38.9 13 0.2
+jaw 2880 3320 52500
+neck 3360 4060 73500
+chest 2400 2950 84000
+loin 2400 2950 84000
+tail 192 148 6300
+foreleg 2400 3320 105000
+hindleg 3120 4430 116000
+gait walk 1.2724
+gait trot 2.6325
+gait run 6.0694
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 2.0197 1.2205 0.1512 0.3695 0.4138
+box head/jaw 0 1.8625 1.228 0.0825 0.231 0.2626
+box neck/neck 0 1.569 0.6416 0.172 0.4265 0.3603
+box neck/neck_b 0 2.0555 0.9164 0.1106 0.3221 0.2759
+box chest 0 1.3875 0.3563 0.2803 0.3821 0.3856
+box rump 0 1.3967 -0.3364 0.2956 0.3364 0.468
+box front_left_leg/l_fore_upper 0.1865 0.945 0.3583 0.106 0.0495 0.1826
+box front_left_leg/l_fore_lower 0.1901 0.7678 0.351 0.0804 0.2267 0.119
+box front_left_leg/l_fore_foot 0.1901 0.4241 0.3693 0.0788 0.2121 0.0932
+box front_left_leg/l_fore_hoof 0.1901 0.1389 0.3933 0.088 0.1389 0.1138
+box front_right_leg/r_fore_upper -0.1865 0.945 0.3583 0.106 0.0495 0.1826
+box front_right_leg/r_fore_lower -0.1901 0.7678 0.351 0.0804 0.2267 0.119
+box front_right_leg/r_fore_foot -0.1901 0.4241 0.3693 0.0788 0.2121 0.0932
+box front_right_leg/r_fore_hoof -0.1901 0.1389 0.3933 0.088 0.1389 0.1138
+box hind_left_leg/l_hind_upper 0.2011 1.0051 -0.4725 0.1193 0.121 0.2505
+box hind_left_leg/l_hind_lower 0.1956 0.8548 -0.5112 0.0869 0.2713 0.2394
+box hind_left_leg/l_hind_foot 0.1901 0.468 -0.6764 0.0717 0.2559 0.0967
+box hind_left_leg/l_hind_hoof 0.1901 0.1389 -0.6231 0.088 0.1389 0.1138
+box hind_right_leg/r_hind_upper -0.2011 1.0051 -0.4725 0.1193 0.121 0.2505
+box hind_right_leg/r_hind_lower -0.1956 0.8548 -0.5112 0.0869 0.2713 0.2394
+box hind_right_leg/r_hind_foot -0.1901 0.468 -0.6764 0.0717 0.2559 0.0967
+box hind_right_leg/r_hind_hoof -0.1901 0.1389 -0.6231 0.088 0.1389 0.1138
+box tail/tail_a 0 1.4625 -0.8665 0.0475 0.2333 0.1654
+box tail/tail_b 0.0148 1.0603 -1.0244 0.0733 0.2713 0.0992
+box tail/tail_c 0 0.6727 -1.064 0.0402 0.2054 0.0369
+kin horse
+own kick death halt collapse_lie collapse_rise
+mount 0 1.8208 0.1389 2.0358 5.1334 11.8353 30
+tack plain escort official

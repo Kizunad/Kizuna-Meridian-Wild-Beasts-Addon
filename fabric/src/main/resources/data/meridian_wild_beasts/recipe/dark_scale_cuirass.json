@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "meridian_wild_beasts:dark_serpent_scale",
+    "P": "meridian_wild_beasts:dark_serpent_spine",
+    "L": "#c:leathers",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "SLS",
+    "SPS",
+    "SIS"
+  ],
+  "result": {
+    "id": "meridian_wild_beasts:dark_scale_cuirass",
+    "count": 1
+  }
+}

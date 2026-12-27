@@ -6,9 +6,12 @@
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": [
+      "dev.kizuna.meridian.wildbeasts.clienttest.WolfClientTest",
       "dev.kizuna.meridian.wildbeasts.clienttest.BeastFilm",
-      "dev.kizuna.meridian.wildbeasts.clienttest.WolfClientTest"
+      "dev.kizuna.meridian.wildbeasts.clienttest.GoodsFilm",
+      "dev.kizuna.meridian.wildbeasts.clienttest.SteedFilm"
     ]
   },
+  "mixins": ["meridian_wild_beasts_clienttest.mixins.json"],
   "depends": {"fabric-api": "*", "meridian_wild_beasts": "*"}
 }

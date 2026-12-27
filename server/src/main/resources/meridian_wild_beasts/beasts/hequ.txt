@@ -1,0 +1,48 @@
+models hequ hequ hequ
+clips horse
+shape 1.08 1.07 1.7 1.97 1 1 0 1.323 0.513
+temper 0 40 0.32 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 49.7 39.8 73 59.7 39.8 13.3 0.2
+jaw 2970 3450 55000
+neck 3460 4220 77000
+chest 2470 3070 88000
+loin 2470 3070 88000
+tail 198 154 6600
+foreleg 2470 3450 110000
+hindleg 3210 4610 121000
+gait walk 1.1745
+gait trot 2.43
+gait run 5.6025
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 1.8587 1.121 0.1693 0.3585 0.4079
+box head/jaw 0 1.6941 1.1091 0.0973 0.2187 0.2479
+box neck/neck 0 1.4458 0.5823 0.2079 0.4308 0.3927
+box neck/neck_b 0 1.8975 0.838 0.1337 0.322 0.2991
+box chest 0 1.2521 0.3316 0.3132 0.3814 0.3586
+box rump 0 1.2319 -0.3105 0.3309 0.3679 0.432
+box front_left_leg/l_fore_upper 0.1721 0.8723 0.3308 0.0979 0.0457 0.1685
+box front_left_leg/l_fore_lower 0.1755 0.7087 0.324 0.0996 0.2092 0.1474
+box front_left_leg/l_fore_foot 0.1755 0.3915 0.3409 0.0832 0.1957 0.0983
+box front_left_leg/l_fore_hoof 0.1755 0.1283 0.3435 0.1037 0.1283 0.1495
+box front_right_leg/r_fore_upper -0.1721 0.8723 0.3308 0.0979 0.0457 0.1685
+box front_right_leg/r_fore_lower -0.1755 0.7087 0.324 0.0996 0.2092 0.1474
+box front_right_leg/r_fore_foot -0.1755 0.3915 0.3409 0.0832 0.1957 0.0983
+box front_right_leg/r_fore_hoof -0.1755 0.1283 0.3435 0.1037 0.1283 0.1495
+box hind_left_leg/l_hind_upper 0.1856 0.9234 -0.4388 0.1331 0.1161 0.2639
+box hind_left_leg/l_hind_lower 0.1806 0.7826 -0.468 0.1054 0.2569 0.2456
+box hind_left_leg/l_hind_foot 0.1755 0.432 -0.6244 0.0756 0.2363 0.1021
+box hind_left_leg/l_hind_hoof 0.1755 0.1283 -0.5948 0.1037 0.1283 0.1495
+box hind_right_leg/r_hind_upper -0.1856 0.9234 -0.4388 0.1331 0.1161 0.2639
+box hind_right_leg/r_hind_lower -0.1806 0.7826 -0.468 0.1054 0.2569 0.2456
+box hind_right_leg/r_hind_foot -0.1755 0.432 -0.6244 0.0756 0.2363 0.1021
+box hind_right_leg/r_hind_hoof -0.1755 0.1283 -0.5948 0.1037 0.1283 0.1495
+box tail/tail_a 0 1.3365 -0.7897 0.0776 0.2382 0.1575
+box tail/tail_b 0.0265 0.9247 -0.9045 0.1244 0.2562 0.1125
+box tail/tail_c 0 0.5063 -0.918 0.0743 0.2237 0.0781
+kin horse
+own walk trot run hurt_r halt buck collapse collapse_rise
+mount 0 1.6875 0.1283 1.8792 4.7385 9.6923 30
+tack plain escort official barding

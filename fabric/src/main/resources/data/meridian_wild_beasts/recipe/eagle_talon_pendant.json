@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "meridian_wild_beasts:eagle_talon",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "T",
+    "T",
+    "E"
+  ],
+  "result": {
+    "id": "meridian_wild_beasts:eagle_talon_pendant",
+    "count": 1
+  }
+}

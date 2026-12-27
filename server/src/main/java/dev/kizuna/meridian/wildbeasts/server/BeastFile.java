@@ -1,5 +1,6 @@
 package dev.kizuna.meridian.wildbeasts.server;
 
+import dev.kizuna.meridian.wildbeasts.server.BeastSpecies.Company;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies.Herd;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies.Move;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies.Shape;
@@ -20,6 +21,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
 /** 读导入脚本（beasts/install.py）写出的物种数据。每行一个键，后面是空格隔开的值；box、move、gait 可以有多行；有 flight 那行的是鸟，有 venom 那行的是蛇。 */
 final class BeastFile {
@@ -62,8 +65,26 @@ final class BeastFile {
                 new Temper(temper[0] != 0, temper[1], temper[2], temper[3]), gaits, moves,
                 List.of(all("models").getFirst()),
                 new Herd((int) herd[0], (int) herd[1], (int) herd[2]),
-                rows.containsKey("clips") ? all("clips").getFirst()[0] : id,
+                word("kin", id), rows.getOrDefault("company", List.of()).stream()
+                        .map(row -> new Company(row[0], Integer.parseInt(row[1]), Integer.parseInt(row[2]))).toList(),
+                !rows.containsKey("no_egg"), mount(), word("clips", id),
+                rows.containsKey("own") ? Set.of(all("own").getFirst()) : Set.of(),
                 PartTracks.load(FOLDER + id + "_tracks.txt", boxes));
+    }
+
+    /** 有 mount 那行的骑得：坐处三个数、三档快慢、气力；配得上的鞍具另写一行 tack，会带着鞍走失的再写几行 stray。 */
+    private Optional<Mount> mount() {
+        if (!rows.containsKey("mount")) {
+            return Optional.empty();
+        }
+        double[] row = numbers("mount", 7);
+        return Optional.of(new Mount(new Vec(row[0], row[1], row[2]), row[3], row[4], row[5], row[6],
+                List.of(all("tack").getFirst()), rows.getOrDefault("stray", List.of()).stream()
+                        .map(stray -> new Mount.Stray(stray[0], Integer.parseInt(stray[1]))).toList()));
+    }
+
+    private String word(String key, String otherwise) {
+        return rows.containsKey(key) ? all(key).getFirst()[0] : otherwise;
     }
 
     private BeastBuild quadruped(PartHitboxes boxes) {

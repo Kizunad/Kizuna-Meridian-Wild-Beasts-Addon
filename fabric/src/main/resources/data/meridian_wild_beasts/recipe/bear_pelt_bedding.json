@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "meridian_wild_beasts:bear_pelt",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "PP",
+    "TT"
+  ],
+  "result": {
+    "id": "meridian_decor:bear_pelt_bedding",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "K": "meridian_wild_beasts:white_brow_skull",
+    "L": "#minecraft:logs"
+  },
+  "pattern": [
+    "K",
+    "L"
+  ],
+  "result": {
+    "id": "meridian_decor:white_brow_skull_stand",
+    "count": 1
+  }
+}

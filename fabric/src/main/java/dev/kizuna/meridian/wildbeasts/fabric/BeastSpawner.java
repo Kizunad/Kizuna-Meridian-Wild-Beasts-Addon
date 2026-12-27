@@ -4,6 +4,8 @@ import dev.kizuna.meridian.humanoid.fabric.HumanoidSpeciesBirths;
 import dev.kizuna.meridian.humanoid.server.HumanoidTier;
 import dev.kizuna.meridian.vanilla.fabric.VanillaDamageFabric;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies;
+import dev.kizuna.meridian.wildbeasts.server.Mount;
+import dev.kizuna.meridian.wildbeasts.server.WildBeastContent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -17,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,6 +36,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -57,6 +64,12 @@ final class BeastSpawner {
     private static final int SITE_MARGIN = 8;
     /** 偏离视线这个角度以内都算看得见，比最宽的视野还宽一点。 */
     private static final double SIGHT_COSINE = Math.cos(Math.toRadians(75));
+
+    private static final String HORSE = "horse";
+    /** 该出野马群时，这么多成改出一匹走失的鞍马。 */
+    private static final double STRAY_SHARE = 1.0 / 6;
+    static final ResourceKey<LootTable> STRAY_BAGS =
+            ResourceKey.create(Registries.LOOT_TABLE, WildBeastEntities.id("chests/stray_bags"));
 
     private final Map<UUID, Long> next = new HashMap<>();
     private final RandomGenerator random = new SplittableRandom();
@@ -88,14 +101,14 @@ final class BeastSpawner {
     static boolean allowed(MinecraftServer server, ServerPlayer player, WildBeastConfig config) {
         ServerLevel level = player.level();
         if (player.isSpectator() || !level.getGameRules().get(GameRules.SPAWN_MOBS)
-                || !level.getEntitiesOfClass(WildBeast.class, player.getBoundingBox().inflate(CROWD_RANGE))
-                        .isEmpty()) {
+                || !level.getEntitiesOfClass(WildBeast.class, player.getBoundingBox().inflate(CROWD_RANGE)).stream()
+                       .allMatch(WildBeast::kept)) {
             return false;
         }
         int alive = 0;
         for (var each : server.getAllLevels()) {
             for (var type : WildBeastEntities.types().values()) {
-                alive += each.getEntities(type, LivingEntity::isAlive).size();
+                alive += each.getEntities(type, beast -> beast.isAlive() && !beast.kept()).size();
             }
         }
         return alive < config.maxBeasts();
@@ -108,6 +121,8 @@ final class BeastSpawner {
     private void appear(ServerLevel level, Site site, WildBeastConfig config) {
         if (site.species() == BeastSpecies.MOUNTAIN_WOLF) {
             spawnPack(level, site.spot(), config, random);
+        } else if (site.species().kin().equals(HORSE) && random.nextDouble() < STRAY_SHARE) {
+            spawnStray(level, site.spot(), config, random);
         } else {
             spawnGroup(level, site.spot(), site.species(), config, random);
         }
@@ -256,7 +271,44 @@ final class BeastSpawner {
                 group.add(beast);
             }
         }
+        for (var company : species.company()) {
+            var other = BeastSpecies.of(WildBeastContent.NAMESPACE + ":" + company.species()).orElseThrow();
+            int count = random.nextInt(company.least(), company.most() + 1);
+            for (int i = 0; i < count; i++) {
+                var beast = spawn(level, place(level, center, other, i + 1, random), other,
+                        WildBeastsFabric.naturalTier(config, random), random);
+                if (beast != null) {
+                    group.add(beast);
+                }
+            }
+        }
         return group;
+    }
+
+    /** 野马出没的地方偶尔是一匹走失的鞍马：没了主人，鞍还在背上。 */
+    static Optional<Steed> spawnStray(ServerLevel level, BlockPos spot, WildBeastConfig config,
+                                      RandomGenerator random) {
+        record Choice(BeastSpecies species, Mount.Stray stray) { }
+        var choices = BeastSpecies.values().stream().flatMap(species -> species.mount().stream()
+                .flatMap(mount -> mount.strays().stream()).map(stray -> new Choice(species, stray))).toList();
+        int left = random.nextInt(choices.stream().mapToInt(choice -> choice.stray().weight()).sum());
+        for (var choice : choices) {
+            left -= choice.stray().weight();
+            if (left < 0) {
+                var beast = spawn(level, spot, choice.species(), WildBeastsFabric.naturalTier(config, random), random);
+                if (!(beast instanceof Steed steed)) {
+                    return Optional.empty();
+                }
+                steed.stray(choice.stray().tack());
+                if (Tack.ESCORT.on(steed.tack())) {
+                    level.getServer().reloadableRegistries().getLootTable(STRAY_BAGS).fill(steed.bags(),
+                            new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, steed.position())
+                                    .create(LootContextParamSets.CHEST), random.nextLong());
+                }
+                return Optional.of(steed);
+            }
+        }
+        throw new IllegalStateException("份数加错了");
     }
 
     private static BlockPos place(ServerLevel level, BlockPos center, BeastSpecies species, int index,

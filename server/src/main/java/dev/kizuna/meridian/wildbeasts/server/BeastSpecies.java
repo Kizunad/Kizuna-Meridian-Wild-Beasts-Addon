@@ -9,16 +9,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * 一种野兽：底子、三档的年岁、个头、走跑和会的招。山狼写在这里；其余各种由导入脚本从数据包生成
  * {@code /meridian_wild_beasts/beasts/<id>.txt}，由 {@link BeastFile} 读。数值都是初值。
  *
+ * @param kin 招式、掉落、叫声用哪一种的；各种马都用 horse 的，其余写自己
+ * @param company 自然出来时带着哪些别的种，各几只
+ * @param egg 有没有刷怪蛋。图标还没画的先没有，只能用命令放
+ * @param mount 骑得的才有
  * @param clips 用哪一种的剪辑。同一种兽的高境界变体和原来那种共用一套动作（白额虎王用虎的），其余都是自己的 ID
+ * @param own 这几个动作不和同类共用，剪辑叫 {@code <自己的 ID>_<act>}：体形差得多，照共用的那份腿会穿进身子
  */
 public record BeastSpecies(String id, BeastBuild build, Years unopened, Years wandering, Years trueQi,
                            Shape shape, Temper temper, Map<String, Double> gaits, List<Move> moves,
-                           List<String> models, Herd herd, String clips, PartTracks tracks) {
+                           List<String> models, Herd herd, String kin, List<Company> company, boolean egg,
+                           Optional<Mount> mount, String clips, Set<String> own, PartTracks tracks) {
     public static final BeastSpecies MOUNTAIN_WOLF = wolf();
     private static final List<BeastSpecies> ALL = all();
     /** 比这慢算站着，单位格每秒。 */
@@ -63,10 +70,15 @@ public record BeastSpecies(String id, BeastBuild build, Years unopened, Years wa
     /** 自然出来时一次几只，和别的种争同一片地方时占几份。 */
     public record Herd(int least, int most, int weight) { }
 
+    /** 群里跟着的另一种，几只，两头都含。 */
+    public record Company(String species, int least, int most) { }
+
     public BeastSpecies {
+        company = List.copyOf(company);
         gaits = Map.copyOf(gaits);
         moves = List.copyOf(moves);
         models = List.copyOf(models);
+        own = Set.copyOf(own);
         if (models.size() != BeastRank.values().length) {
             throw new IllegalArgumentException(id + " 要给每一档写上用哪份模型");
         }
@@ -83,7 +95,12 @@ public record BeastSpecies(String id, BeastBuild build, Years unopened, Years wa
 
     /** 这种兽的某个动作是哪段剪辑。 */
     public String clip(String act) {
-        return clips + "_" + act;
+        return (own.contains(act) ? id : clips) + "_" + act;
+    }
+
+    /** 功法库里这个动作的那一式。 */
+    public String technique(String act) {
+        return WildBeastContent.NAMESPACE + ":" + kin + "_" + act;
     }
 
     /**
@@ -158,7 +175,7 @@ public record BeastSpecies(String id, BeastBuild build, Years unopened, Years wa
                 Map.of("walk", 0.9, "trot", 2.5, "run", 5.0, "stalk", 0.6),
                 List.of() /* 出招看 WolfMoves，要数同伴 */,
                 List.of("mountain_wolf", "mountain_wolf_qi", "mountain_wolf_true"),
-                new Herd(3, 5, 4), "mountain_wolf",
+                new Herd(3, 5, 4), "mountain_wolf", List.of(), true, Optional.empty(), "mountain_wolf", Set.of(),
                 PartTracks.load("/meridian_wild_beasts/mountain_wolf_tracks.txt", boxes));
     }
 }

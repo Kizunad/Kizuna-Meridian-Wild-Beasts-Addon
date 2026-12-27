@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "meridian_wild_beasts:golden_eagle_claw",
+    "N": "minecraft:iron_nugget",
+    "R": "minecraft:red_dye",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    " T",
+    "NR",
+    "C "
+  ],
+  "result": {
+    "id": "meridian_wild_beasts:golden_claw_pendant",
+    "count": 1
+  }
+}

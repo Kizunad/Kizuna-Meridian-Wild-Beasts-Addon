@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "meridian_wild_beasts:leader_wolf_fang",
+    "C": "minecraft:copper_nugget",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "T",
+    "C",
+    "F"
+  ],
+  "result": {
+    "id": "meridian_wild_beasts:leader_fang_pendant",
+    "count": 1
+  }
+}

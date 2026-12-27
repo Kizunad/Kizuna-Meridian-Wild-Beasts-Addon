@@ -229,7 +229,6 @@ volumes {
   id: "meridian_wild_beasts:mountain_wolf_hunt"
   book_id: "meridian_wild_beasts:mountain_wolf_instinct"
   display_name: "围猎"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:pounce" version: 1 }
   techniques { id: "meridian_wild_beasts:rend" version: 1 }
   techniques { id: "meridian_wild_beasts:howl" version: 1 }

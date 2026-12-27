@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "meridian_wild_beasts:item/yema_mu_spawn_egg"
+  }
+}

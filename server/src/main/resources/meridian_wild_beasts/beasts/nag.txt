@@ -1,0 +1,49 @@
+models nag nag nag
+clips horse
+shape 1.04 1.04 1.66 1.89 1 1 0 1.274 0.494
+temper 0 32 0.28 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 39 31.2 57.2 46.8 31.2 10.4 0.2
+jaw 2140 2280 33800
+neck 2500 2790 47200
+chest 1790 2030 54000
+loin 1790 2030 54000
+tail 143 101 4050
+foreleg 1790 2280 67500
+hindleg 2320 3040 74200
+gait walk 1.131
+gait trot 2.34
+gait run 5.395
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 1.7925 1.074 0.1487 0.3367 0.3721
+box head/jaw 0 1.6435 1.0798 0.0811 0.208 0.2361
+box neck/neck 0 1.394 0.5693 0.1456 0.3756 0.3138
+box neck/neck_b 0 1.8287 0.8164 0.0936 0.2843 0.2407
+box chest 0 1.2139 0.3159 0.2607 0.3786 0.3419
+box rump 0 1.183 -0.3088 0.2634 0.3575 0.4258
+box front_left_leg/l_fore_upper 0.1657 0.84 0.3185 0.0943 0.044 0.1623
+box front_left_leg/l_fore_lower 0.169 0.6825 0.312 0.0731 0.2015 0.1082
+box front_left_leg/l_fore_foot 0.169 0.377 0.3282 0.0815 0.1885 0.0963
+box front_left_leg/l_fore_hoof 0.169 0.1235 0.3473 0.0849 0.1235 0.1108
+box front_right_leg/r_fore_upper -0.1657 0.84 0.3185 0.0943 0.044 0.1623
+box front_right_leg/r_fore_lower -0.169 0.6825 0.312 0.0731 0.2015 0.1082
+box front_right_leg/r_fore_foot -0.169 0.377 0.3282 0.0815 0.1885 0.0963
+box front_right_leg/r_fore_hoof -0.169 0.1235 0.3473 0.0849 0.1235 0.1108
+box hind_left_leg/l_hind_upper 0.1788 0.8964 -0.4162 0.0906 0.1046 0.2026
+box hind_left_leg/l_hind_lower 0.1739 0.7594 -0.4541 0.0788 0.2416 0.2143
+box hind_left_leg/l_hind_foot 0.169 0.416 -0.6013 0.0741 0.2275 0.1
+box hind_left_leg/l_hind_hoof 0.169 0.1235 -0.5562 0.0849 0.1235 0.1108
+box hind_right_leg/r_hind_upper -0.1788 0.8964 -0.4162 0.0906 0.1046 0.2026
+box hind_right_leg/r_hind_lower -0.1739 0.7594 -0.4541 0.0788 0.2416 0.2143
+box hind_right_leg/r_hind_foot -0.169 0.416 -0.6013 0.0741 0.2275 0.1
+box hind_right_leg/r_hind_hoof -0.169 0.1235 -0.5562 0.0849 0.1235 0.1108
+box tail/tail_a 0.0032 1.2688 -0.7491 0.0523 0.2106 0.0988
+box tail/tail_b 0.0039 0.949 -0.8246 0.068 0.2012 0.0604
+box tail/tail_c 0 0.6663 -0.832 0.0468 0.1256 0.0335
+kin horse
+own rear death halt buck collapse_lie collapse_rise
+mount 0 1.5958 0.1235 1.8096 4.563 8.1465 22
+tack plain escort official
+stray plain 5

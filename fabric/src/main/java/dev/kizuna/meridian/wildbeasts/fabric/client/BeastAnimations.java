@@ -5,6 +5,7 @@ import com.google.protobuf.InvalidProtocolBufferException;
 import dev.kizuna.meridian.wildbeasts.fabric.BeastAct;
 import dev.kizuna.meridian.wildbeasts.fabric.Bird;
 import dev.kizuna.meridian.wildbeasts.fabric.Snake;
+import dev.kizuna.meridian.wildbeasts.fabric.Steed;
 import dev.kizuna.meridian.wildbeasts.fabric.WildBeast;
 import dev.kizuna.meridian.wildbeasts.server.BeastRank;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies;
@@ -67,9 +68,11 @@ final class BeastAnimations implements ResourceManagerReloadListener {
                         .setRegisterGeometry(geometry).build());
             });
         }
+        // 马具要对着兽身核枢轴，排在兽身后面。
+        TackCatalog.register(this::send);
     }
 
-    private static String geometryId(String model) {
+    static String geometryId(String model) {
         return "geometry.beast." + model;
     }
 
@@ -116,7 +119,9 @@ final class BeastAnimations implements ResourceManagerReloadListener {
         double now = Math.hypot(beast.getX() - beast.xo, beast.getZ() - beast.zo) * TICKS_PER_SECOND
                 / beast.getScale();
         double speed = last == null ? now : last.speed() + (now - last.speed()) * SMOOTHING;
-        Gait gait = Gait.of(beast.species(), speed, last == null ? Gait.STAND : last.gait(), beast.stalking());
+        Gait before = last == null ? Gait.STAND : last.gait();
+        Gait gait = beast instanceof Steed steed && steed.isVehicle() ? Gait.ridden(steed.pace(), speed)
+                : Gait.of(beast.species(), speed, before, beast.stalking());
         var loop = beast.loopClip();
         String clip = loop.orElseGet(() -> gait.clip(beast.species()));
         float rate = loop.isPresent() ? 1 : gait.rate(beast.species(), speed);
@@ -149,12 +154,13 @@ final class BeastAnimations implements ResourceManagerReloadListener {
         acting.put(id, new Acting(beast, act, beast.actStart()));
     }
 
-    private void send(EntityAnimationRequest request) {
+    /** PA 收下了才是 true。 */
+    private boolean send(EntityAnimationRequest request) {
         String problem;
         try {
             var response = EntityAnimationResponse.parseFrom(host().exchange(request.toByteArray()));
             if (response.getCode() == EntityAnimationResponse.Code.OK) {
-                return;
+                return true;
             }
             problem = response.getCode() + " " + response.getDetail();
         } catch (InvalidProtocolBufferException | RuntimeException exception) {
@@ -163,6 +169,7 @@ final class BeastAnimations implements ResourceManagerReloadListener {
         if (complaints.add(request.getOperationCase() + problem)) {
             LOG.error("PA 没收野兽动画请求 {}：{}", request.getOperationCase(), problem);
         }
+        return false;
     }
 
     private PlayerAnimationHost host() {

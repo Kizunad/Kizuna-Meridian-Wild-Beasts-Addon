@@ -11,9 +11,12 @@
       "dev.kizuna.meridian.wildbeasts.fabric.MountainWolfHuntGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.MountainWolfPackGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.SoloBeastGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.SteedGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.TackGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.BirdGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.SnakeGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.BeastMaterialsGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.BeastGoodsGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.BeastSpawnerChunksGameTest"
     ]
   },

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "meridian_wild_beasts:white_brow_pelt",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "TPT"
+  ],
+  "result": {
+    "id": "meridian_decor:white_brow_rug",
+    "count": 1
+  }
+}

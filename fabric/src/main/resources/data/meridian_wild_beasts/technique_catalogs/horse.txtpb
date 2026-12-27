@@ -2,6 +2,30 @@
 schema_version: 1
 namespace: "meridian_wild_beasts"
 binding_templates { id: "meridian_wild_beasts:horse" version: 1 }
+binding_templates { id: "meridian_wild_beasts:nag" version: 1 }
+binding_templates { id: "meridian_wild_beasts:wuzhui" version: 1 }
+binding_templates { id: "meridian_wild_beasts:chitu" version: 1 }
+binding_templates { id: "meridian_wild_beasts:sichuan" version: 1 }
+binding_templates { id: "meridian_wild_beasts:mongol" version: 1 }
+binding_templates { id: "meridian_wild_beasts:hequ" version: 1 }
+binding_templates { id: "meridian_wild_beasts:dian" version: 1 }
+binding_templates { id: "meridian_wild_beasts:qingcong" version: 1 }
+binding_templates { id: "meridian_wild_beasts:heizong" version: 1 }
+binding_templates { id: "meridian_wild_beasts:dayuan" version: 1 }
+binding_templates { id: "meridian_wild_beasts:bailong" version: 1 }
+binding_templates { id: "meridian_wild_beasts:huangbiao" version: 1 }
+binding_templates { id: "meridian_wild_beasts:zhaoyebai" version: 1 }
+binding_templates { id: "meridian_wild_beasts:taxue" version: 1 }
+binding_templates { id: "meridian_wild_beasts:junma" version: 1 }
+binding_templates { id: "meridian_wild_beasts:aijiao" version: 1 }
+binding_templates { id: "meridian_wild_beasts:dilu" version: 1 }
+binding_templates { id: "meridian_wild_beasts:jueying" version: 1 }
+binding_templates { id: "meridian_wild_beasts:zhuahuang" version: 1 }
+binding_templates { id: "meridian_wild_beasts:zhuifeng" version: 1 }
+binding_templates { id: "meridian_wild_beasts:huangmao" version: 1 }
+binding_templates { id: "meridian_wild_beasts:yema_tou" version: 1 }
+binding_templates { id: "meridian_wild_beasts:yema_mu" version: 1 }
+binding_templates { id: "meridian_wild_beasts:yema_xiao" version: 1 }
 
 definitions {
   id: "meridian_wild_beasts:horse_kick"
@@ -126,7 +150,6 @@ volumes {
   id: "meridian_wild_beasts:horse_hunt"
   book_id: "meridian_wild_beasts:horse_instinct"
   display_name: "扬蹄与后踢"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:horse_kick" version: 1 }
   techniques { id: "meridian_wild_beasts:horse_rear" version: 1 }
 }

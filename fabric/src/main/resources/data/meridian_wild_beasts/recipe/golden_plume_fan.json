@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "meridian_wild_beasts:golden_eagle_plume",
+    "B": "minecraft:bamboo",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "GGG",
+    " B ",
+    " T "
+  ],
+  "result": {
+    "id": "meridian_wild_beasts:golden_plume_fan",
+    "count": 1
+  }
+}

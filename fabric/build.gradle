@@ -57,6 +57,14 @@ dependencies {
     gametestCompileOnly 'dev.kizuna.meridian.technique:server'
     gametestCompileOnly('dev.kizuna.meridian.vanilla:server') { transitive = false }
     gametestRuntimeOnly project(':server')
+    // 穿戴和摆设只靠清单和数据包接上，主代码不引它们的类；用例和实拍要给人穿、要摆出来。
+    def worn = files(
+            kizunaWorkspace.artifact('bs3d', 'server', false))
+    gametestCompileOnly worn
+    clienttestCompileOnly worn
+    clienttestCompileOnly files(
+            kizunaWorkspace.artifact('bs3d-gear', '', false),
+            kizunaWorkspace.artifact('decor', '', false))
 }
 
 loom {
@@ -85,6 +93,7 @@ loom {
             runDir 'build/clienttest'
             vmArg '-Dfabric.client.gametest'
             vmArg '-Dfabric.client.gametest.modid=meridian_wild_beasts_clienttest'
+            vmArg "-Dmeridian.wild_beasts.film=${providers.gradleProperty('beastFilm').getOrElse('')}"
             programArgs '--width', '1280', '--height', '720'
         }
     }

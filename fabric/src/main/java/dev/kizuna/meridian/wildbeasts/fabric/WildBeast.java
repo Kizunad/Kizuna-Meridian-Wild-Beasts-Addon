@@ -132,6 +132,16 @@ public abstract class WildBeast extends PathfinderMob implements PartedBeast {
         builder.define(RANK, (byte) 0);
     }
 
+    /** 身上穿着哪几套鞍具，先穿的在前；骑不得的没有。 */
+    public List<String> tack() {
+        return List.of();
+    }
+
+    /** 有主的，不占野兽的名额。 */
+    boolean kept() {
+        return false;
+    }
+
     /** 哪一档；画面按它挑模型。 */
     public final BeastRank rank() {
         return RANKS[entityData.get(RANK)];
@@ -163,6 +173,12 @@ public abstract class WildBeast extends PathfinderMob implements PartedBeast {
         entityData.set(ACT, (byte) act.ordinal());
     }
 
+    /** 不经功法库、自己做一个动作：先忘掉上一招，免得被当成招断了停下来。 */
+    void perform(BeastAct act) {
+        castId = "";
+        act(act);
+    }
+
     /** 此刻在做的动作；做完了就是 NONE。两端都能问。 */
     public BeastAct act() {
         BeastAct act = ACTS[entityData.get(ACT)];
@@ -188,7 +204,7 @@ public abstract class WildBeast extends PathfinderMob implements PartedBeast {
     private void idle() {
         BeastAct own = species().grazes() ? BeastAct.GRAZE : BeastAct.SNIFF;
         boolean still = getDeltaMovement().horizontalDistanceSqr() < STILL_SQUARED && getTarget() == null
-                && !isAggressive() && !stalking();
+                && !isAggressive() && !stalking() && !isVehicle();
         BeastAct now = act();
         if (now == own && !still) {
             act(BeastAct.NONE);

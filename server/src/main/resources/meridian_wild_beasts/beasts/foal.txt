@@ -1,0 +1,44 @@
+models foal foal foal
+clips horse
+shape 0.6 0.59 0.98 1.09 1 1 0 0.735 0.285
+temper 0 12 0.28 4
+years 1 2 2 3 3 4
+herd 1 1 1
+hp 19.8 15.9 29.1 23.8 15.9 5.29 0.2
+jaw 871 724 8750
+neck 1020 885 12200
+chest 726 644 14000
+loin 726 644 14000
+tail 58.1 32.2 1050
+foreleg 726 724 17500
+hindleg 944 965 19200
+gait walk 0.6525
+gait trot 1.35
+gait run 3.1125
+box head/head 0 1.0326 0.6121 0.094 0.1992 0.2159
+box head/jaw 0 0.9412 0.6162 0.0513 0.1215 0.1377
+box neck/neck 0 0.8045 0.3271 0.0882 0.2201 0.1867
+box neck/neck_b 0 1.0553 0.4698 0.0567 0.1664 0.1431
+box chest 0 0.7125 0.182 0.1336 0.195 0.197
+box rump 0 0.7374 -0.1725 0.1322 0.1513 0.24
+box front_left_leg/l_fore_upper 0.0956 0.4846 0.1837 0.0544 0.0254 0.0936
+box front_left_leg/l_fore_lower 0.0975 0.3937 0.18 0.0478 0.1162 0.0708
+box front_left_leg/l_fore_foot 0.0975 0.2175 0.1894 0.0586 0.1087 0.0692
+box front_left_leg/l_fore_hoof 0.0975 0.0712 0.197 0.0538 0.0712 0.0726
+box front_right_leg/r_fore_upper -0.0956 0.4846 0.1837 0.0544 0.0254 0.0936
+box front_right_leg/r_fore_lower -0.0975 0.3937 0.18 0.0478 0.1162 0.0708
+box front_right_leg/r_fore_foot -0.0975 0.2175 0.1894 0.0586 0.1087 0.0692
+box front_right_leg/r_fore_hoof -0.0975 0.0712 0.197 0.0538 0.0712 0.0726
+box hind_left_leg/l_hind_upper 0.1031 0.5162 -0.2413 0.0574 0.0613 0.1235
+box hind_left_leg/l_hind_lower 0.1003 0.4367 -0.2611 0.0511 0.1408 0.1291
+box hind_left_leg/l_hind_foot 0.0975 0.24 -0.3469 0.0532 0.1313 0.0719
+box hind_left_leg/l_hind_hoof 0.0975 0.0712 -0.3242 0.0538 0.0712 0.0726
+box hind_right_leg/r_hind_upper -0.1031 0.5162 -0.2413 0.0574 0.0613 0.1235
+box hind_right_leg/r_hind_lower -0.1003 0.4367 -0.2611 0.0511 0.1408 0.1291
+box hind_right_leg/r_hind_foot -0.0975 0.24 -0.3469 0.0532 0.1313 0.0719
+box hind_right_leg/r_hind_hoof -0.0975 0.0712 -0.3242 0.0538 0.0712 0.0726
+box tail/tail_a 0 0.7725 -0.435 0.0281 0.0993 0.0805
+box tail/tail_b 0 0.6225 -0.5062 0.0431 0.115 0.0662
+box tail/tail_c 0.0019 0.4875 -0.5306 0.0301 0.0671 0.0322
+kin horse
+own walk hurt_r death halt buck

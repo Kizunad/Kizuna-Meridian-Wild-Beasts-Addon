@@ -1,5 +1,6 @@
 package dev.kizuna.meridian.wildbeasts.fabric.client;
 
+import dev.kizuna.meridian.wildbeasts.fabric.Steed;
 import dev.kizuna.meridian.wildbeasts.server.AvianBuild;
 import dev.kizuna.meridian.wildbeasts.server.BeastSpecies;
 import java.util.Locale;
@@ -31,6 +32,18 @@ enum Gait {
             return species.clip("perch");
         }
         return species.clip(suffix);
+    }
+
+    /** 有人骑着时按骑手要的那一档来，不按步速猜：快走和慢小跑一样快，看着不能来回变。 */
+    static Gait ridden(Steed.Pace pace, double speed) {
+        if (speed < BeastSpecies.MOVING) {
+            return STAND;
+        }
+        return switch (pace) {
+            case WALK -> WALK;
+            case TROT -> TROT;
+            case RUN -> RUN;
+        };
     }
 
     static Gait of(BeastSpecies species, double speed, Gait current, boolean stalking) {

@@ -142,7 +142,6 @@ volumes {
   id: "meridian_wild_beasts:dark_serpent_coil"
   book_id: "meridian_wild_beasts:dark_serpent_instinct"
   display_name: "长弹与扫尾"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:dark_serpent_strike" version: 1 }
   techniques { id: "meridian_wild_beasts:dark_serpent_tail" version: 1 }
 }

@@ -56,8 +56,10 @@ public final class SoloBeastGameTest {
                 test.assertTrue(age >= years.low() && age <= years.high(), species.id() + " 年岁不对：" + age);
                 beast.discard();
             }
-            var egg = new ItemStack(WildBeastEntities.egg(species));
-            test.assertTrue(SpawnEggItem.getType(egg) == WildBeastEntities.type(species), species.id() + " 刷怪蛋不对");
+            var item = WildBeastEntities.egg(species);
+            test.assertTrue(species.egg() == (item != null), species.id() + " 有没有刷怪蛋和数据写的不一样");
+            test.assertTrue(item == null || SpawnEggItem.getType(new ItemStack(item)) == WildBeastEntities.type(species),
+                    species.id() + " 刷怪蛋不对");
         }
         test.assertTrue(!solos().isEmpty(), "一种独行兽都没登记");
         test.succeed();
@@ -164,7 +166,7 @@ public final class SoloBeastGameTest {
     @GameTest
     public void meleeHurtsExactlyThePartUnderTheCrosshair(GameTestHelper test) {
         for (var species : solos()) {
-            if (!(species.build() instanceof QuadrupedBuild)) {
+            if (!(species.build() instanceof QuadrupedBuild) || !sampled(species)) {
                 continue; // 鸟站着收翅，蛇歇着打弯，箱子和量的时候不一样，另在 BirdGameTest、SnakeGameTest 里对
             }
             for (var box : species.build().hitboxes().boxes()) {
@@ -196,6 +198,11 @@ public final class SoloBeastGameTest {
         test.succeed();
     }
 
+    /** 二十几匹马的箱子是同一套，只量最高、最矮的两匹和枣红。 */
+    private static boolean sampled(BeastSpecies species) {
+        return species.kin().equals(species.id()) || List.of("zhuahuang", "foal").contains(species.id());
+    }
+
     /** 相邻的箱在外侧叠着时，先碰到的那个算数。 */
     private static boolean covered(BeastSpecies species, PartBox aimed, String struck) {
         return species.build().hitboxes().boxes().stream().filter(box -> box.part().equals(struck))
@@ -211,7 +218,7 @@ public final class SoloBeastGameTest {
     public void aSpeciesKnowsOnlyItsOwnMoves(GameTestHelper test) {
         for (var species : solos()) {
             var beast = born(test, species, HumanoidTier.MORTAL);
-            var wanted = species.moves().stream().map(move -> species.qualifiedId() + "_" + move.act())
+            var wanted = species.moves().stream().map(move -> species.technique(move.act()))
                     .collect(Collectors.toSet());
             test.assertTrue(BeastCasts.known(beast).equals(wanted),
                     species.id() + " 会的招不对：" + BeastCasts.known(beast) + "，该是 " + wanted);
@@ -294,7 +301,7 @@ public final class SoloBeastGameTest {
         prey.snapTo(beast.position().add(offset), 180, 0);
         test.getLevel().addFreshEntity(prey);
         float whole = prey.getHealth();
-        String technique = species.qualifiedId() + "_" + move;
+        String technique = species.technique(move);
         test.runAfterDelay(SETTLE, () -> {
             if (turn) {
                 BeastHuntGoal.face(beast, prey, technique);

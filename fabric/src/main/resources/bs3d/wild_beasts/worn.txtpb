@@ -1,0 +1,88 @@
+# 野兽材料做的行头，由 handoff 的 beast-goods/tools/to_beasts.py 生成，改那边再重跑。
+version: 1
+items {
+  id: "meridian_wild_beasts:dark_scale_cuirass"
+  description_translation_key: "item.meridian_wild_beasts.dark_scale_cuirass.description"
+  creative_tab: "meridian_wild_beasts:wild_beasts"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":7.25,"id":"meridian_wild_beasts:dark_scale_cuirass.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":1.5,"id":"meridian_wild_beasts:dark_scale_cuirass.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":416,"minecraft:repairable":{"items":"meridian_wild_beasts:dark_serpent_scale"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":10500}' }
+  wearable {
+    title: "玄鳞甲"
+    model: "meridian_wild_beasts:dark_scale_cuirass"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "l_thigh" segment: "l_thigh" }
+    slots { layer: "armor_body" bone: "r_thigh" segment: "r_thigh" }
+    asset { file: "models/DarkScaleCuirass.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "meridian_wild_beasts:leader_fang_pendant"
+  description_translation_key: "item.meridian_wild_beasts.leader_fang_pendant.description"
+  creative_tab: "meridian_wild_beasts:wild_beasts"
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":90}' }
+  wearable {
+    title: "头狼牙坠"
+    model: "meridian_wild_beasts:leader_fang_pendant"
+    slots { layer: "meridian_wild_beasts:leader_fang" bone: "chest" segment: "chest" }
+    slots { layer: "meridian_wild_beasts:leader_fang" bone: "l_thigh" segment: "l_thigh" }
+    asset { file: "models/LeaderFangPendant.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "meridian_wild_beasts:golden_claw_pendant"
+  description_translation_key: "item.meridian_wild_beasts.golden_claw_pendant.description"
+  creative_tab: "meridian_wild_beasts:wild_beasts"
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":80}' }
+  wearable {
+    title: "金雕爪坠"
+    model: "meridian_wild_beasts:golden_claw_pendant"
+    slots { layer: "meridian_wild_beasts:golden_claw" bone: "chest" segment: "chest" }
+    slots { layer: "meridian_wild_beasts:golden_claw" bone: "r_thigh" segment: "r_thigh" }
+    asset { file: "models/GoldenClawPendant.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "meridian_wild_beasts:eagle_talon_pendant"
+  description_translation_key: "item.meridian_wild_beasts.eagle_talon_pendant.description"
+  creative_tab: "meridian_wild_beasts:wild_beasts"
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":70}' }
+  wearable {
+    title: "鹰爪坠"
+    model: "meridian_wild_beasts:eagle_talon_pendant"
+    slots { layer: "meridian_wild_beasts:eagle_talon" bone: "chest" segment: "chest" }
+    slots { layer: "meridian_wild_beasts:eagle_talon" bone: "r_thigh" segment: "r_thigh" }
+    asset { file: "models/EagleTalonPendant.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "meridian_wild_beasts:golden_plume_fan"
+  description_translation_key: "item.meridian_wild_beasts.golden_plume_fan.description"
+  creative_tab: "meridian_wild_beasts:wild_beasts"
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":180}' }
+  wearable {
+    title: "金雕羽扇"
+    model: "meridian_wild_beasts:golden_plume_fan"
+    slots { layer: "meridian_wild_beasts:plume_fan" bone: "chest" segment: "chest" }
+    slots { layer: "meridian_wild_beasts:plume_fan" bone: "pelvis" segment: "pelvis" }
+    asset { file: "models/GoldenPlumeFan.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "meridian_wild_beasts:egret_hat_plume"
+  description_translation_key: "item.meridian_wild_beasts.egret_hat_plume.description"
+  creative_tab: "meridian_wild_beasts:wild_beasts"
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":40}' }
+  wearable {
+    title: "鹭丝帽翎"
+    model: "meridian_wild_beasts:egret_hat_plume"
+    slots { layer: "meridian_wild_beasts:hat_plume" bone: "head" segment: "head" }
+    asset { file: "models/EgretHatPlume.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}

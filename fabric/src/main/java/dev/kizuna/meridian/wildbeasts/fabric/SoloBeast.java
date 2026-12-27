@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** 独来独往的兽。会哪些招、什么时候放、夜里主不主动，都在物种数据里。 */
-public final class SoloBeast extends WildBeast {
+public class SoloBeast extends WildBeast {
     private static final float LOOK_RANGE = 8;
     private static final float AVOID_RANGE = 8;
     private static final double AVOID_SPEED = 0.9;
@@ -45,7 +45,7 @@ public final class SoloBeast extends WildBeast {
         });
         goalSelector.addGoal(2, new BeastHuntGoal(this));
         goalSelector.addGoal(3, new AvoidEntityGoal<>(this, Player.class,
-                other -> getTarget() == null && (cowed() || !hungry()), AVOID_RANGE, AVOID_SPEED, FLEE_SPEED,
+                other -> shuns() && getTarget() == null && (cowed() || !hungry()), AVOID_RANGE, AVOID_SPEED, FLEE_SPEED,
                 EntitySelector.NO_CREATIVE_OR_SPECTATOR));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, STROLL_SPEED));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, LOOK_RANGE));
@@ -53,6 +53,11 @@ public final class SoloBeast extends WildBeast {
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, SEARCH_INTERVAL, true, false,
                 (target, level) -> hungry() && !cowed() && !fleeing() && !FireFear.nearFire(target)));
+    }
+
+    /** 见了人躲不躲。 */
+    boolean shuns() {
+        return true;
     }
 
     /** 夜里才主动找人。 */
@@ -70,7 +75,7 @@ public final class SoloBeast extends WildBeast {
         boolean behind = Vec3.directionFromRotation(0, yBodyRot).dot(toward) < BEHIND;
         return species().moves().stream()
                 .filter(move -> distance >= move.nearest() && distance <= move.farthest() && move.behind() == behind)
-                .map(move -> species().qualifiedId() + "_" + move.act()).filter(known::contains).toList();
+                .map(move -> species().technique(move.act())).filter(known::contains).toList();
     }
 
     @Override

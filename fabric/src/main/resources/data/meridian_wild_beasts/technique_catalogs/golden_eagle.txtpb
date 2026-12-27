@@ -141,7 +141,6 @@ volumes {
   id: "meridian_wild_beasts:golden_eagle_hunt"
   book_id: "meridian_wild_beasts:golden_eagle_instinct"
   display_name: "金雕的扑抓与啄"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:golden_eagle_strike" version: 1 }
   techniques { id: "meridian_wild_beasts:golden_eagle_peck" version: 1 }
 }

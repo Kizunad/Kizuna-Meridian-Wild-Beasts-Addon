@@ -1,0 +1,49 @@
+models mongol mongol mongol
+clips horse
+shape 1.02 1.01 1.61 1.86 1 1 0 1.2495 0.4845
+temper 0 36 0.32 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 41.8 33.4 61.2 50.1 33.4 11.1 0.2
+jaw 2350 2570 38800
+neck 2740 3140 54200
+chest 1960 2280 62000
+loin 1960 2280 62000
+tail 157 114 4650
+foreleg 1960 2570 77500
+hindleg 2550 3420 85200
+gait walk 1.1092
+gait trot 2.295
+gait run 5.2912
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 1.7551 1.0452 0.1627 0.3404 0.3748
+box head/jaw 0 1.5976 1.0452 0.0919 0.2071 0.2346
+box neck/neck 0 1.3581 0.558 0.2071 0.4075 0.3711
+box neck/neck_b 0 1.7879 0.7985 0.1331 0.3054 0.2833
+box chest 0 1.1666 0.3126 0.2958 0.3761 0.3381
+box rump 0 1.1411 -0.2869 0.3106 0.3697 0.4144
+box front_left_leg/l_fore_upper 0.1626 0.8249 0.3124 0.0905 0.0421 0.1571
+box front_left_leg/l_fore_lower 0.1658 0.6694 0.306 0.0892 0.1976 0.1321
+box front_left_leg/l_fore_foot 0.1658 0.3697 0.3219 0.0743 0.1849 0.0878
+box front_left_leg/l_fore_hoof 0.1658 0.1211 0.3454 0.0865 0.1211 0.1075
+box front_right_leg/r_fore_upper -0.1626 0.8249 0.3124 0.0905 0.0421 0.1571
+box front_right_leg/r_fore_lower -0.1658 0.6694 0.306 0.0892 0.1976 0.1321
+box front_right_leg/r_fore_foot -0.1658 0.3697 0.3219 0.0743 0.1849 0.0878
+box front_right_leg/r_fore_hoof -0.1658 0.1211 0.3454 0.0865 0.1211 0.1075
+box hind_left_leg/l_hind_upper 0.1753 0.8754 -0.413 0.1084 0.1063 0.224
+box hind_left_leg/l_hind_lower 0.1705 0.7403 -0.4427 0.0948 0.2415 0.2273
+box hind_left_leg/l_hind_foot 0.1658 0.409 -0.5897 0.0676 0.2222 0.0912
+box hind_left_leg/l_hind_hoof 0.1658 0.1211 -0.5407 0.0865 0.1211 0.1075
+box hind_right_leg/r_hind_upper -0.1753 0.8754 -0.413 0.1084 0.1063 0.224
+box hind_right_leg/r_hind_lower -0.1705 0.7403 -0.4427 0.0948 0.2415 0.2273
+box hind_right_leg/r_hind_foot -0.1658 0.409 -0.5897 0.0676 0.2222 0.0912
+box hind_right_leg/r_hind_hoof -0.1658 0.1211 -0.5407 0.0865 0.1211 0.1075
+box tail/tail_a 0 1.2559 -0.7331 0.0797 0.2216 0.1536
+box tail/tail_b 0 0.8798 -0.8415 0.175 0.2379 0.1223
+box tail/tail_c 0.0039 0.4526 -0.8734 0.1373 0.2477 0.0882
+kin horse
+own walk trot run rear kick land hurt_l hurt_r death halt spook_l spook_r buck collapse collapse_lie collapse_rise
+mount 0 1.5938 0.1211 1.7748 4.4752 9.1539 40
+tack plain escort official
+stray escort 3

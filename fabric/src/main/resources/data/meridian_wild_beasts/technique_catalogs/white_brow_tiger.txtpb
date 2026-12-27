@@ -286,7 +286,6 @@ volumes {
   id: "meridian_wild_beasts:white_brow_tiger_hunt"
   book_id: "meridian_wild_beasts:white_brow_tiger_instinct"
   display_name: "虎王的一扑一掀一剪"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:white_brow_tiger_pounce" version: 1 }
   techniques { id: "meridian_wild_beasts:white_brow_tiger_swipe" version: 1 }
   techniques { id: "meridian_wild_beasts:white_brow_tiger_heave" version: 1 }

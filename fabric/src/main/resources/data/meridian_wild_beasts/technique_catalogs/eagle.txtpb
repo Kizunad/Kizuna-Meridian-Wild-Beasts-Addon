@@ -141,7 +141,6 @@ volumes {
   id: "meridian_wild_beasts:eagle_hunt"
   book_id: "meridian_wild_beasts:eagle_instinct"
   display_name: "扑抓与啄"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:eagle_strike" version: 1 }
   techniques { id: "meridian_wild_beasts:eagle_peck" version: 1 }
 }

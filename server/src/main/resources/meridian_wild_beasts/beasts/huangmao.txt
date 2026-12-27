@@ -1,0 +1,48 @@
+models huangmao huangmao huangmao
+clips horse
+shape 1.12 1.11 1.76 2.04 1 1 0 1.372 0.532
+temper 0 36 0.3 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 45 36 66 54 36 12 0.2
+jaw 2600 2910 45000
+neck 3030 3560 63000
+chest 2160 2590 72000
+loin 2160 2590 72000
+tail 173 129 5400
+foreleg 2160 2910 90000
+hindleg 2810 3880 99000
+gait walk 1.218
+gait trot 2.52
+gait run 5.81
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 1.9272 1.1477 0.1786 0.3738 0.4115
+box head/jaw 0 1.7543 1.1477 0.1046 0.2274 0.2576
+box neck/neck 0 1.5027 0.6111 0.1529 0.403 0.3359
+box neck/neck_b 0 1.9704 0.8777 0.0983 0.3052 0.2577
+box chest -0.003 1.2477 0.34 0.3105 0.4463 0.368
+box rump 0.0026 1.309 -0.322 0.3101 0.35 0.448
+box front_left_leg/l_fore_upper 0.1785 0.9046 0.343 0.1015 0.0474 0.1748
+box front_left_leg/l_fore_lower 0.182 0.735 0.336 0.0822 0.217 0.1217
+box front_left_leg/l_fore_foot 0.182 0.406 0.3535 0.1001 0.203 0.1183
+box front_left_leg/l_fore_hoof 0.182 0.133 0.3736 0.1021 0.133 0.1317
+box front_right_leg/r_fore_upper -0.1785 0.9046 0.343 0.1015 0.0474 0.1748
+box front_right_leg/r_fore_lower -0.182 0.735 0.336 0.0822 0.217 0.1217
+box front_right_leg/r_fore_foot -0.182 0.406 0.3535 0.1001 0.203 0.1183
+box front_right_leg/r_fore_hoof -0.182 0.133 0.3736 0.1021 0.133 0.1317
+box hind_left_leg/l_hind_upper 0.1925 0.964 -0.4499 0.1047 0.114 0.2274
+box hind_left_leg/l_hind_lower 0.1872 0.8169 -0.4885 0.0884 0.2611 0.2343
+box hind_left_leg/l_hind_foot 0.182 0.448 -0.6475 0.091 0.245 0.1229
+box hind_left_leg/l_hind_hoof 0.182 0.133 -0.5994 0.1021 0.133 0.1317
+box hind_right_leg/r_hind_upper -0.1925 0.964 -0.4499 0.1047 0.114 0.2274
+box hind_right_leg/r_hind_lower -0.1872 0.8169 -0.4885 0.0884 0.2611 0.2343
+box hind_right_leg/r_hind_foot -0.182 0.448 -0.6475 0.091 0.245 0.1229
+box hind_right_leg/r_hind_hoof -0.182 0.133 -0.5994 0.1021 0.133 0.1317
+box tail/tail_a 0 1.4 -0.798 0.0385 0.2022 0.1136
+box tail/tail_b -0.0122 1.0644 -0.8925 0.0863 0.2217 0.0828
+box tail/tail_c 0.0315 0.847 -0.938 0.039 0.1313 0.0394
+kin horse
+own walk halt buck collapse_rise
+mount 0 1.736 0.133 1.9488 4.914 9.4122 40
+tack plain escort official

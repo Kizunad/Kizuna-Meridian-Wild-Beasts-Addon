@@ -25,6 +25,6 @@ record BeastVoice(SoundEvent ambient, SoundEvent strike, SoundEvent hurt, SoundE
                     SoundEvents.DONKEY_HURT, SoundEvents.DONKEY_DEATH, 1));
 
     static BeastVoice of(BeastSpecies species) {
-        return ALL.getOrDefault(species.id(), BEAR);
+        return ALL.getOrDefault(species.kin(), BEAR);
     }
 }

@@ -1,0 +1,50 @@
+models junma junma junma
+clips horse
+shape 1.09 1.08 1.72 1.98 1 1 0 1.3353 0.5178
+temper 0 36 0.32 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 48 38.4 70.4 57.6 38.4 12.8 0.2
+jaw 2830 3250 51200
+neck 3300 3980 71800
+chest 2360 2890 82000
+loin 2360 2890 82000
+tail 189 145 6150
+foreleg 2360 3250 102000
+hindleg 3070 4340 113000
+gait walk 1.1854
+gait trot 2.4525
+gait run 5.6544
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 1.8787 1.1256 0.1559 0.3529 0.39
+box head/jaw 0 1.7225 1.1317 0.085 0.218 0.2474
+box neck/neck 0 1.4589 0.5875 0.2136 0.4373 0.4004
+box neck/neck_b 0 1.9149 0.8455 0.1373 0.3268 0.3049
+box chest 0 1.2705 0.3348 0.3069 0.3781 0.3621
+box rump 0 1.2569 -0.3134 0.3281 0.3577 0.436
+box front_left_leg/l_fore_upper 0.1737 0.8804 0.3338 0.0988 0.0461 0.1701
+box front_left_leg/l_fore_lower 0.1771 0.7153 0.327 0.0937 0.2112 0.1386
+box front_left_leg/l_fore_foot 0.1771 0.3951 0.344 0.0794 0.1976 0.0939
+box front_left_leg/l_fore_hoof 0.1771 0.1294 0.371 0.0959 0.1294 0.1169
+box front_right_leg/r_fore_upper -0.1737 0.8804 0.3338 0.0988 0.0461 0.1701
+box front_right_leg/r_fore_lower -0.1771 0.7153 0.327 0.0937 0.2112 0.1386
+box front_right_leg/r_fore_foot -0.1771 0.3951 0.344 0.0794 0.1976 0.0939
+box front_right_leg/r_fore_hoof -0.1771 0.1294 0.371 0.0959 0.1294 0.1169
+box hind_left_leg/l_hind_upper 0.1873 0.9324 -0.4428 0.132 0.1167 0.2628
+box hind_left_leg/l_hind_lower 0.1822 0.7915 -0.4734 0.0996 0.2576 0.2413
+box hind_left_leg/l_hind_foot 0.1771 0.436 -0.6302 0.0722 0.2384 0.0975
+box hind_left_leg/l_hind_hoof 0.1771 0.1294 -0.5759 0.0959 0.1294 0.1169
+box hind_right_leg/r_hind_upper -0.1873 0.9324 -0.4428 0.132 0.1167 0.2628
+box hind_right_leg/r_hind_lower -0.1822 0.7915 -0.4734 0.0996 0.2576 0.2413
+box hind_right_leg/r_hind_foot -0.1771 0.436 -0.6302 0.0722 0.2384 0.0975
+box hind_right_leg/r_hind_hoof -0.1771 0.1294 -0.5759 0.0959 0.1294 0.1169
+box tail/tail_a 0 1.3829 -0.7834 0.0647 0.2016 0.139
+box tail/tail_b 0 1.0764 -0.8822 0.092 0.2027 0.1035
+box tail/tail_c 0 0.7834 -0.9129 0.0852 0.1363 0.0749
+kin horse
+own walk trot run buck collapse collapse_rise
+mount 0 1.7031 0.1294 1.8966 4.7824 9.7821 30
+tack plain escort official barding
+stray official 2
+stray barding 1

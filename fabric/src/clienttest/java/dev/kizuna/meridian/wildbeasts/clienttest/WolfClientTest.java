@@ -7,7 +7,6 @@ import dev.kizuna.meridian.wildbeasts.server.BeastSpecies;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,10 +21,15 @@ public final class WolfClientTest implements FabricClientGameTest {
     private static final int SETTLE = 30;
     private static final int STRIDE_SHOTS = 4;
     private static final int ACT_SHOTS = 4;
+    /** 拍一张图大约要过三刻。 */
+    private static final int SCREENSHOT_TICKS = 3;
     private static final int APPROACH_LIMIT = 200;
 
     @Override
     public void runTest(ClientGameTestContext context) {
+        if (SteedFilm.only() || GoodsFilm.only()) {
+            return;
+        }
         context.getInput().resizeWindow(1280, 720);
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             var server = world.getServer();
@@ -87,8 +91,6 @@ public final class WolfClientTest implements FabricClientGameTest {
         context.waitTicks(10);
         double start = world.getServer().computeOnServer(host -> {
             MountainWolf wolf = wolf(host.getPlayerList().getPlayers().getFirst());
-            // 它自己的主意（闲逛、跟群）会顶掉这条路。
-            wolf.removeAllGoals(own -> true);
             wolf.getNavigation().moveTo(origin.x - 12, origin.y, origin.z + 3, speed);
             return wolf.getX();
         });
@@ -99,7 +101,7 @@ public final class WolfClientTest implements FabricClientGameTest {
             throw new AssertionError("山狼没走起来：" + start + " → " + x(world));
         }
         for (int i = 0; i < STRIDE_SHOTS; i++) {
-            still(context, name + "_" + i);
+            context.takeScreenshot(name + "_" + i);
             context.waitTicks(2);
         }
     }
@@ -122,10 +124,10 @@ public final class WolfClientTest implements FabricClientGameTest {
             }
             return true;
         });
-        int step = Math.max(2, (int) (act.seconds(BeastSpecies.MOUNTAIN_WOLF) * 20 / ACT_SHOTS));
+        int step = Math.max(2, (int) (act.seconds(BeastSpecies.MOUNTAIN_WOLF) * 20 / ACT_SHOTS) - SCREENSHOT_TICKS);
         for (int i = 0; i < ACT_SHOTS; i++) {
             context.waitTicks(step);
-            still(context, "wolf_06_" + act.name().toLowerCase(java.util.Locale.ROOT) + "_" + i);
+            context.takeScreenshot("wolf_06_" + act.name().toLowerCase(java.util.Locale.ROOT) + "_" + i);
         }
     }
 
@@ -159,15 +161,6 @@ public final class WolfClientTest implements FabricClientGameTest {
 
     private static void shoot(ClientGameTestContext context, String name) {
         context.waitTicks(SETTLE);
-        still(context, name);
-    }
-
-    /** 测试框架自带的截图不画部位箱，用拍片那一套。 */
-    private static void still(ClientGameTestContext context, String name) {
-        var file = FabricLoader.getInstance().getGameDir().resolve("screenshots").resolve(name + ".png");
-        context.runOnClient(client -> {
-            file.getParent().toFile().mkdirs();
-            BeastFilm.capture(client, file);
-        });
+        context.takeScreenshot(name);
     }
 }

@@ -1,0 +1,48 @@
+models sichuan sichuan sichuan
+clips horse
+shape 1 0.99 1.58 1.82 1 1 0 1.225 0.475
+temper 0 36 0.3 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 38.2 30.6 56.1 45.9 30.6 10.2 0.2
+jaw 2090 2210 32500
+neck 2440 2700 45500
+chest 1740 1960 52000
+loin 1740 1960 52000
+tail 139 98.2 3900
+foreleg 1740 2210 65000
+hindleg 2260 2950 71500
+gait walk 1.0875
+gait trot 2.25
+gait run 5.1875
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 1.722 1.0287 0.1512 0.3286 0.3626
+box head/jaw 0 1.572 1.0328 0.0823 0.2002 0.2272
+box neck/neck 0 1.3364 0.5429 0.196 0.3992 0.3634
+box neck/neck_b 0 1.7566 0.78 0.126 0.2996 0.278
+box chest 0 1.1516 0.3053 0.2858 0.3609 0.3303
+box rump 0 1.125 -0.2875 0.2991 0.3562 0.4
+box front_left_leg/l_fore_upper 0.1594 0.8077 0.3063 0.0906 0.0423 0.1561
+box front_left_leg/l_fore_lower 0.1625 0.6562 0.3 0.0891 0.1937 0.1318
+box front_left_leg/l_fore_foot 0.1625 0.3625 0.3156 0.0756 0.1812 0.0894
+box front_left_leg/l_fore_hoof 0.1625 0.1187 0.3381 0.0864 0.1187 0.1078
+box front_right_leg/r_fore_upper -0.1594 0.8077 0.3063 0.0906 0.0423 0.1561
+box front_right_leg/r_fore_lower -0.1625 0.6562 0.3 0.0891 0.1937 0.1318
+box front_right_leg/r_fore_foot -0.1625 0.3625 0.3156 0.0756 0.1812 0.0894
+box front_right_leg/r_fore_hoof -0.1625 0.1187 0.3381 0.0864 0.1187 0.1078
+box hind_left_leg/l_hind_upper 0.1719 0.8562 -0.4062 0.1169 0.1063 0.2346
+box hind_left_leg/l_hind_lower 0.1672 0.7254 -0.4338 0.0945 0.2371 0.2244
+box hind_left_leg/l_hind_foot 0.1625 0.4 -0.5781 0.0688 0.2188 0.0928
+box hind_left_leg/l_hind_hoof 0.1625 0.1187 -0.5307 0.0864 0.1187 0.1078
+box hind_right_leg/r_hind_upper -0.1719 0.8562 -0.4062 0.1169 0.1063 0.2346
+box hind_right_leg/r_hind_lower -0.1672 0.7254 -0.4338 0.0945 0.2371 0.2244
+box hind_right_leg/r_hind_foot -0.1625 0.4 -0.5781 0.0688 0.2188 0.0928
+box hind_right_leg/r_hind_hoof -0.1625 0.1187 -0.5307 0.0864 0.1187 0.1078
+box tail/tail_a 0 1.2313 -0.7219 0.0688 0.2117 0.1342
+box tail/tail_b 0 0.8562 -0.8125 0.1428 0.2355 0.1028
+box tail/tail_c 0 0.4938 -0.8188 0.075 0.1831 0.0778
+kin horse
+own walk trot run hurt_r death buck collapse collapse_lie collapse_rise
+mount 0 1.5625 0.1187 1.74 4.3875 8.4037 30
+tack plain escort official

@@ -24,6 +24,9 @@
     ]
   },
   "custom": {
+    "bs3d:item_registries": [
+      "bs3d/wild_beasts/worn.txtpb"
+    ],
     "meridian_technique:catalogs": [
       "data/meridian_wild_beasts/technique_catalog.txtpb",
       "data/meridian_wild_beasts/technique_catalogs/tiger.txtpb",

@@ -126,7 +126,6 @@ volumes {
   id: "meridian_wild_beasts:donkey_hunt"
   book_id: "meridian_wild_beasts:donkey_instinct"
   display_name: "尥蹶子"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:donkey_kick" version: 1 }
   techniques { id: "meridian_wild_beasts:donkey_rear" version: 1 }
 }

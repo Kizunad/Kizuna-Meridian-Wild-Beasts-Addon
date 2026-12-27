@@ -1,0 +1,48 @@
+models chitu chitu chitu
+clips horse
+shape 1.185 1.18 1.86 2.16 1 1 0 1.4516 0.5629
+temper 0 36 0.36 4
+years 2 8 8 16 16 35
+herd 1 1 1
+hp 50.3 40.2 73.8 60.4 40.2 13.4 0.2
+jaw 3010 3520 56200
+neck 3510 4300 78800
+chest 2510 3130 90000
+loin 2510 3130 90000
+tail 201 156 6750
+foreleg 2510 3520 112000
+hindleg 3260 4690 124000
+gait walk 1.2887
+gait trot 2.6663
+gait run 6.1472
+move kick 0 2.6 behind
+move rear 0 2.4 front
+box head/head 0 2.045 1.2271 0.1564 0.3761 0.4135
+box head/jaw 0 1.8837 1.2411 0.0853 0.2346 0.2666
+box neck/neck 0 1.5898 0.6377 0.2032 0.4574 0.4066
+box neck/neck_b 0 2.0855 0.9207 0.1306 0.3444 0.3114
+box chest 0 1.4016 0.3629 0.3137 0.3907 0.3925
+box rump 0 1.4072 -0.3407 0.328 0.3481 0.474
+box front_left_leg/l_fore_upper 0.1889 0.9571 0.3629 0.1074 0.0501 0.1849
+box front_left_leg/l_fore_lower 0.1926 0.7777 0.3555 0.088 0.2296 0.1302
+box front_left_leg/l_fore_foot 0.1926 0.4296 0.374 0.0798 0.2148 0.0944
+box front_left_leg/l_fore_hoof 0.1926 0.1407 0.4015 0.0948 0.1407 0.1184
+box front_right_leg/r_fore_upper -0.1889 0.9571 0.3629 0.1074 0.0501 0.1849
+box front_right_leg/r_fore_lower -0.1926 0.7777 0.3555 0.088 0.2296 0.1302
+box front_right_leg/r_fore_foot -0.1926 0.4296 0.374 0.0798 0.2148 0.0944
+box front_right_leg/r_fore_hoof -0.1926 0.1407 0.4015 0.0948 0.1407 0.1184
+box hind_left_leg/l_hind_upper 0.2037 1.0151 -0.4814 0.136 0.1254 0.274
+box hind_left_leg/l_hind_lower 0.1981 0.8641 -0.5167 0.0944 0.2765 0.2488
+box hind_left_leg/l_hind_foot 0.1926 0.474 -0.6851 0.0726 0.2592 0.098
+box hind_left_leg/l_hind_hoof 0.1926 0.1407 -0.6279 0.0948 0.1407 0.1184
+box hind_right_leg/r_hind_upper -0.2037 1.0151 -0.4814 0.136 0.1254 0.274
+box hind_right_leg/r_hind_lower -0.1981 0.8641 -0.5167 0.0944 0.2765 0.2488
+box hind_right_leg/r_hind_foot -0.1926 0.474 -0.6851 0.0726 0.2592 0.098
+box hind_right_leg/r_hind_hoof -0.1926 0.1407 -0.6279 0.0948 0.1407 0.1184
+box tail/tail_a 0 1.4998 -0.9618 0.1306 0.277 0.2572
+box tail/tail_b 0 1.0923 -1.2277 0.1529 0.3135 0.1902
+box tail/tail_c 0.0187 0.6695 -1.3401 0.0891 0.3017 0.159
+kin horse
+own spook_l spook_r collapse collapse_rise
+mount 0 1.8516 0.1407 2.0619 5.1992 11.987 40
+tack plain escort official barding

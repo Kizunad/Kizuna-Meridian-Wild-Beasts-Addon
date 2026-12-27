@@ -184,7 +184,6 @@ volumes {
   id: "meridian_wild_beasts:dhole_hunt"
   book_id: "meridian_wild_beasts:dhole_instinct"
   display_name: "扑咬与撕扯"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:dhole_pounce" version: 1 }
   techniques { id: "meridian_wild_beasts:dhole_rend" version: 1 }
 }

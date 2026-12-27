@@ -71,6 +71,9 @@ public class BeastBodyTest {
             }
         }
         assertEquals("tiger_pounce", BeastSpecies.of("meridian_wild_beasts:white_brow_tiger").orElseThrow().clip("pounce"));
+        for (var species : BeastSpecies.values()) {
+            species.own().forEach(act -> assertEquals(species.id() + "_" + act, species.clip(act)));
+        }
     }
 
     /** 身体里的肌肉必须正好是「底子 × 练过的年数和天资」，档位不在公式里。用同一个种子重抽一遍来历来对。 */

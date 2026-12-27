@@ -90,6 +90,5 @@ volumes {
   id: "meridian_wild_beasts:viper_coil"
   book_id: "meridian_wild_beasts:viper_instinct"
   display_name: "盘身一弹"
-  scroll_item: false
   techniques { id: "meridian_wild_beasts:viper_strike" version: 1 }
 }

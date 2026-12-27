@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "meridian_wild_beasts:egret_plume",
+    "C": "minecraft:copper_nugget"
+  },
+  "pattern": [
+    "EEE",
+    " C "
+  ],
+  "result": {
+    "id": "meridian_wild_beasts:egret_hat_plume",
+    "count": 1
+  }
+}

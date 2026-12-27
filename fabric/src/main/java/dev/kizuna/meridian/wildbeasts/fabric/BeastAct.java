@@ -74,7 +74,7 @@ public enum BeastAct {
     /** 功法库的一式对应哪个动作：山狼三式直接叫动作名，别的兽写成「种_动作」。 */
     static BeastAct of(BeastSpecies species, String technique) {
         String name = technique.substring(technique.indexOf(':') + 1);
-        String suffix = name.startsWith(species.id() + "_") ? name.substring(species.id().length() + 1) : name;
+        String suffix = name.startsWith(species.kin() + "_") ? name.substring(species.kin().length() + 1) : name;
         for (BeastAct act : values()) {
             if (act.steady && act != DEATH && act.suffix.equals(suffix)) {
                 return act;
