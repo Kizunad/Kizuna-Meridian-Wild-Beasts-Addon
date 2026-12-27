@@ -1,0 +1,10 @@
+{
+  "kind": "hunt",
+  "weight": 2,
+  "tell": "timeline.meridian_wild_beasts.deed.tiger_king_hunted",
+  "spreads": [
+    1,
+    3
+  ],
+  "within": 1024
+}

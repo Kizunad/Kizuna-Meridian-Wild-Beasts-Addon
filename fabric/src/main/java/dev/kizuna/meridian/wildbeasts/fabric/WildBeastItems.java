@@ -25,6 +25,9 @@ public final class WildBeastItems {
             "eagle_talon", "golden_eagle_plume", "golden_eagle_claw", "crane_feather",
             "egret_plume", "cormorant_feather", "pheasant_tail", "viper_skin",
             "viper_gall", "dark_serpent_scale", "dark_serpent_spine");
+    /** 头狼另加的一张，在它那一档以外再掉。 */
+    static final ResourceKey<LootTable> LEADER_LOOT = ResourceKey.create(Registries.LOOT_TABLE,
+            WildBeastEntities.id("entities/mountain_wolf/leader"));
     private static final List<Item> ITEMS = new ArrayList<>();
 
     private WildBeastItems() { }

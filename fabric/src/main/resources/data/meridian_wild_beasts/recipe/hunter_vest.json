@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "meridian_wild_beasts:wolf_pelt",
+    "L": "#c:leathers",
+    "F": "#meridian_wild_beasts:fangs",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "L L",
+    "LPL",
+    "FTF"
+  ],
+  "result": {
+    "id": "bs3d_gear:hunter_vest",
+    "count": 1
+  }
+}

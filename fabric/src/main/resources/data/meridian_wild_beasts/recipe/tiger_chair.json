@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "meridian_wild_beasts:tiger_pelt",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "P P",
+    "PTP",
+    "S S"
+  ],
+  "result": {
+    "id": "meridian_decor:tiger_chair",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "meridian_wild_beasts:leader_wolf_fang",
+    "F": "#meridian_wild_beasts:fangs",
+    "C": "minecraft:copper_ingot",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "T T",
+    "FCF",
+    "FLF"
+  ],
+  "result": {
+    "id": "bs3d_gear:shou_ya_lian",
+    "count": 1
+  }
+}

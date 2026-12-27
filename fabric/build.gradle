@@ -20,6 +20,10 @@ dependencies {
     implementation 'dev.kizuna.meridian.technique:server'
     implementation 'dev.kizuna:kizuna-players-animation'
     compileOnly('dev.kizuna.meridian:fabric') { transitive = false }
+    compileOnly files(
+            kizunaWorkspace.artifact('timeline', 'fabric', false),
+            kizunaWorkspace.artifact('timeline', 'server', false),
+            kizunaWorkspace.artifact('timeline', 'shared', false))
     implementation project(':server')
     include project(':server')
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#meridian_wild_beasts:pelts/coat",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "P P",
+    "TPT"
+  ],
+  "result": {
+    "id": "bs3d_gear:lie_hu_ao",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:flint",
+    "S": "minecraft:stick",
+    "E": "meridian_wild_beasts:cormorant_feather"
+  },
+  "pattern": [
+    "F",
+    "S",
+    "E"
+  ],
+  "result": {
+    "id": "minecraft:arrow",
+    "count": 4
+  }
+}

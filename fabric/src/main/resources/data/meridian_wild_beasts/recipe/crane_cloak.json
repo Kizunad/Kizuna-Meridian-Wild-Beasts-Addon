@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "meridian_wild_beasts:crane_feather",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "FTF",
+    "FFF",
+    "F F"
+  ],
+  "result": {
+    "id": "bs3d_gear:he_chang",
+    "count": 1
+  }
+}

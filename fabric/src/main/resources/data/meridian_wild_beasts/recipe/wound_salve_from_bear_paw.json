@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "meridian_medical:bandage",
+    "meridian_medical:bandage",
+    "meridian_medical:bandage",
+    "meridian_wild_beasts:bear_paw"
+  ],
+  "result": {
+    "id": "meridian_medical:wound_salve",
+    "count": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "meridian_wild_beasts:egret_plume",
+    "B": "minecraft:bamboo"
+  },
+  "pattern": [
+    "F",
+    "B"
+  ],
+  "result": {
+    "id": "meridian_decor:maobi",
+    "count": 2
+  }
+}

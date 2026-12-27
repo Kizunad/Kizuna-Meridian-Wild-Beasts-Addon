@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "meridian_wild_beasts:pheasant_tail",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WPW",
+    "W W"
+  ],
+  "result": {
+    "id": "bs3d_gear:biao_mao",
+    "count": 1
+  }
+}

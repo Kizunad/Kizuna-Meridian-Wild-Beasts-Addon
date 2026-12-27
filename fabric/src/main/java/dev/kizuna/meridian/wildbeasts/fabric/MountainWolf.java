@@ -1,7 +1,10 @@
 package dev.kizuna.meridian.wildbeasts.fabric;
 
+import dev.kizuna.meridian.humanoid.server.HumanoidTier;
+import dev.kizuna.meridian.vanilla.fabric.VanillaDamageFabric;
 import dev.kizuna.meridian.wildbeasts.server.WolfMoves;
 import java.util.List;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -158,6 +161,20 @@ public final class MountainWolf extends WildBeast {
         super.die(source);
         if (!level().isClientSide() && isDeadOrDying()) {
             breakPack();
+        }
+    }
+
+    /** 狼群里领头、又通了真炁的那只，长牙只长在它嘴里。 */
+    boolean isAgedLeader() {
+        return pack != null && pack.leader().equals(getUUID())
+                && VanillaDamageFabric.inspectBody(this).map(HumanoidTier::of).filter(HumanoidTier.TRUE_QI::equals).isPresent();
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean byPlayer) {
+        super.dropCustomDeathLoot(level, source, byPlayer);
+        if (isAgedLeader()) {
+            dropFromLootTable(level, source, byPlayer, WildBeastItems.LEADER_LOOT);
         }
     }
 

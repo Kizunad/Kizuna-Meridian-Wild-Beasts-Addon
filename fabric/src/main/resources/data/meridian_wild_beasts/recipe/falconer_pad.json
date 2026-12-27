@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "meridian_wild_beasts:golden_eagle_plume",
+    "C": "meridian_wild_beasts:golden_eagle_claw",
+    "L": "#c:leathers",
+    "S": "minecraft:stick",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "PC ",
+    "LLL",
+    "TST"
+  ],
+  "result": {
+    "id": "bs3d_gear:ying_jia",
+    "count": 1
+  }
+}

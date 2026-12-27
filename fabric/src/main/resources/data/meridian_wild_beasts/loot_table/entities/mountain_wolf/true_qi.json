@@ -37,15 +37,6 @@
           ]
         }
       ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "meridian_wild_beasts:leader_wolf_fang"
-        }
-      ]
     }
   ],
   "random_sequence": "meridian_wild_beasts:entities/mountain_wolf/true_qi"

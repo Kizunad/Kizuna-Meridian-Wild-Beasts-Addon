@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "#meridian_wild_beasts:fangs",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "TTT",
+    "F F",
+    " F "
+  ],
+  "result": {
+    "id": "bs3d_gear:shou_ya_xiang_lian",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "#meridian_wild_beasts:whisk_hair",
+    "T": "minecraft:string",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "H",
+    "T",
+    "S"
+  ],
+  "result": {
+    "id": "bs3d_gear:fu_chen",
+    "count": 1
+  }
+}

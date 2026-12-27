@@ -296,9 +296,12 @@ public abstract class WildBeast extends PathfinderMob implements PartedBeast {
 
     @Override
     public void die(DamageSource source) {
+        // 死后身体就交还了，档和领头要趁现在看。
+        String deed = level().isClientSide() ? "" : BeastDeeds.of(this);
         super.die(source);
         if (!level().isClientSide() && isDeadOrDying()) {
             act(stillFalling() ? BeastAct.NONE : BeastAct.DEATH);
+            BeastDeeds.slain(this, deed);
         }
     }
 

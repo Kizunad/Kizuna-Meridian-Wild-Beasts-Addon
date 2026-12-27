@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "meridian_wild_beasts:torn_wolf_pelt",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "P P",
+    "P P",
+    "T T"
+  ],
+  "result": {
+    "id": "bs3d_gear:shou_pi_xue",
+    "count": 1
+  }
+}

@@ -12,7 +12,8 @@
       "dev.kizuna.meridian.wildbeasts.fabric.MountainWolfPackGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.SoloBeastGameTest",
       "dev.kizuna.meridian.wildbeasts.fabric.BirdGameTest",
-      "dev.kizuna.meridian.wildbeasts.fabric.SnakeGameTest"
+      "dev.kizuna.meridian.wildbeasts.fabric.SnakeGameTest",
+      "dev.kizuna.meridian.wildbeasts.fabric.BeastMaterialsGameTest"
     ]
   },
   "depends": {

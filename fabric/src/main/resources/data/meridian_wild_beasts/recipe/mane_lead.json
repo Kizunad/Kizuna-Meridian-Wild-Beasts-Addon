@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "meridian_wild_beasts:horse_mane"
+  },
+  "pattern": [
+    "MM ",
+    "MM ",
+    "  M"
+  ],
+  "result": {
+    "id": "minecraft:lead",
+    "count": 1
+  }
+}

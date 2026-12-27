@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "meridian_wild_beasts:dhole_pelt",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "PPP",
+    "T T"
+  ],
+  "result": {
+    "id": "bs3d_gear:lie_hu_mao",
+    "count": 1
+  }
+}

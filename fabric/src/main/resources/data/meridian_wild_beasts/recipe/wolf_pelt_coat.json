@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "meridian_wild_beasts:wolf_pelt",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "P P",
+    "PTP"
+  ],
+  "result": {
+    "id": "bs3d_gear:hui_lang_ao",
+    "count": 1
+  }
+}

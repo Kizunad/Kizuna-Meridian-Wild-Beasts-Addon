@@ -154,7 +154,7 @@ public final class MountainWolfPackGameTest {
     public void eachTierDropsItsOwnThings(GameTestHelper test) {
         Map<HumanoidTier, Set<String>> always = Map.of(HumanoidTier.MORTAL, Set.of(),
                 HumanoidTier.WANDERING_QI, Set.of("wolf_pelt"),
-                HumanoidTier.TRUE_QI, Set.of("wolf_pelt", "wolf_fang", "leader_wolf_fang"));
+                HumanoidTier.TRUE_QI, Set.of("wolf_pelt", "wolf_fang"));
         var dropped = new HashMap<HumanoidTier, Set<String>>();
         for (var tier : HumanoidTier.values()) {
             commanded(test, tier).kill(test.getLevel());
@@ -170,8 +170,8 @@ public final class MountainWolfPackGameTest {
         }
         always.forEach((tier, wanted) -> test.assertTrue(dropped.get(tier).containsAll(wanted)
                 && !dropped.get(tier).isEmpty(), "各档掉的不对：" + dropped));
-        test.assertTrue(!dropped.get(HumanoidTier.MORTAL).contains("leader_wolf_fang")
-                && !dropped.get(HumanoidTier.WANDERING_QI).contains("leader_wolf_fang"), "低档掉了头狼长牙：" + dropped);
+        test.assertTrue(dropped.values().stream().noneMatch(names -> names.contains("leader_wolf_fang")),
+                "没领头的狼掉了头狼长牙：" + dropped);
         test.succeed();
     }
 

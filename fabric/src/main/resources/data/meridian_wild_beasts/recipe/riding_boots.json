@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "meridian_wild_beasts:horse_hide",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "P P",
+    "P P",
+    "N N"
+  ],
+  "result": {
+    "id": "bs3d_gear:pi_xue",
+    "count": 1
+  }
+}
